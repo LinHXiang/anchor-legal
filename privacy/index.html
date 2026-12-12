@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page="privacy">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,11 +9,14 @@
   <meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0E0E11" media="(prefers-color-scheme: dark)">
   <link rel="stylesheet" href="../styles.css">
+  <script>
+    (function(){try{var m=function(v){if(!v)return"";var s=String(v).trim().toLowerCase().replace(/_/g,"-");if(s==="zh-hant"||s.indexOf("zh-hant-")===0||s==="zh-tw"||s==="zh-hk"||s==="zh-mo"||s==="zh-cht")return"zh-Hant";if(s==="zh-hans"||s.indexOf("zh-hans-")===0||s==="zh-cn"||s==="zh-sg"||s==="zh-chs"||s==="zh")return"zh-Hans";if(s==="ja"||s.indexOf("ja-")===0)return"ja";if(s==="ko"||s.indexOf("ko-")===0)return"ko";if(s==="en"||s.indexOf("en-")===0)return"en";return"";};var p=new URLSearchParams(location.search).get("lang"),l=m(p);if(!l){try{l=m(localStorage.getItem("anchor_legal_lang"));}catch(e){}}if(!l){var nav=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];for(var i=0;i<nav.length;i++){l=m(nav[i]);if(l)break;}}l=l||"en";document.documentElement.lang=l;if(l!=="en"){document.documentElement.classList.add("i18n-pending");setTimeout(function(){document.documentElement.classList.remove("i18n-pending");},800);}}catch(e){}})();
+  </script>
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="../" aria-label="Anchor Home">
+      <a class="brand" href="../" aria-label="Anchor Home" data-i18n-aria="common.brandHomeAria">
         <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
           <defs>
             <mask id="anchor-ring-cutout">
@@ -24,47 +27,64 @@
           <circle cx="14" cy="14" r="9.5" stroke="currentColor" stroke-width="4.2" mask="url(#anchor-ring-cutout)" />
           <circle cx="14" cy="14" r="2.7" fill="currentColor" />
         </svg>
-        <span class="brand-wordmark">Anchor</span>
+        <span class="brand-wordmark" data-i18n="common.brandName">Anchor</span>
       </a>
-      <nav class="site-nav" aria-label="Primary">
-        <a href="../privacy/" aria-current="page">Privacy</a>
-        <a href="../terms/">Terms</a>
-        <a href="../support/">Support</a>
+      <nav class="site-nav" aria-label="Primary" data-i18n-aria="common.navAria">
+        <a href="../privacy/" aria-current="page" data-i18n="common.nav.privacy">Privacy</a>
+        <a href="../terms/" data-i18n="common.nav.terms">Terms</a>
+        <a href="../support/" data-i18n="common.nav.support">Support</a>
       </nav>
+      <div class="lang-switcher">
+        <svg class="lang-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.25" />
+          <ellipse cx="8" cy="8" rx="2.9" ry="6.25" stroke="currentColor" stroke-width="1.25" />
+          <path d="M2.2 6h11.6M2.2 10h11.6" stroke="currentColor" stroke-width="1.25" />
+        </svg>
+        <select class="lang-select" id="lang-select" aria-label="Language" data-i18n-aria="common.langAria">
+          <option value="en">English</option>
+          <option value="zh-Hans">简体中文</option>
+          <option value="zh-Hant">繁體中文</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+        </select>
+        <svg class="lang-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
     </div>
   </header>
 
   <main class="site-main">
     <section class="hero">
-      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Legal · 01</p>
-      <h1>Privacy Policy</h1>
-      <p class="hero-lead">
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="privacy.hero.eyebrow">Legal · 01</span></p>
+      <h1 data-i18n="privacy.hero.title">Privacy Policy</h1>
+      <p class="hero-lead" data-i18n="privacy.hero.lead">
         Anchor is designed from the ground up to keep your places, memories, and location strictly yours.
       </p>
       <div class="meta-row">
-        <span><strong>Product:</strong> Anchor · Heart's Compass (iOS)</span>
-        <span><strong>Effective Date:</strong> December 12, 2026</span>
+        <span data-i18n-html="privacy.hero.metaProduct"><strong>Product:</strong> Anchor · Heart's Compass (iOS)</span>
+        <span data-i18n-html="privacy.hero.metaDate"><strong>Effective Date:</strong> December 12, 2026</span>
       </div>
     </section>
 
-    <section class="surface-card" aria-label="Privacy Summary">
-      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>At a Glance</p>
+    <section class="surface-card" aria-label="Privacy Summary" data-i18n-aria="privacy.summary.aria">
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="privacy.summary.eyebrow">At a Glance</span></p>
       <ul class="summary-strip">
-        <li><strong>Zero Tracking</strong> — We never track you across apps or websites.</li>
-        <li><strong>No Ads &amp; No Analytics SDKs</strong> — Zero third-party advertising or behavioral telemetry.</li>
-        <li><strong>No Developer Servers</strong> — The developer of Anchor does not collect, receive, or store your data.</li>
-        <li><strong>No Account Required</strong> — Start using Anchor immediately without signing up.</li>
+        <li><span data-i18n-html="privacy.summary.item1"><strong>Zero Tracking</strong> — We never track you across apps or websites.</span></li>
+        <li><span data-i18n-html="privacy.summary.item2"><strong>No Ads &amp; No Analytics SDKs</strong> — Zero third-party advertising or behavioral telemetry.</span></li>
+        <li><span data-i18n-html="privacy.summary.item3"><strong>No Developer Servers</strong> — The developer of Anchor does not collect, receive, or store your data.</span></li>
+        <li><span data-i18n-html="privacy.summary.item4"><strong>No Account Required</strong> — Start using Anchor immediately without signing up.</span></li>
       </ul>
     </section>
 
     <article>
       <section class="doc-section">
-        <h2>1. Overview &amp; Privacy Commitment</h2>
-        <p>
+        <h2 data-i18n="privacy.s1.title">1. Overview &amp; Privacy Commitment</h2>
+        <p data-i18n-html="privacy.s1.p1">
           This Privacy Policy explains how <strong>Anchor</strong> ("we", "us"), built by the developer of Anchor,
           handles information when you use the Anchor iOS app, its Home and Lock Screen widgets, and its Share Extension.
         </p>
-        <p>
+        <p data-i18n-html="privacy.s1.p2">
           In strict alignment with our Apple Privacy Manifest (<span class="code-pill">PrivacyInfo.xcprivacy</span>),
           Anchor performs zero cross-app tracking (<span class="code-pill">NSPrivacyTracking = false</span>) and collects
           zero data types to developer-controlled infrastructure (<span class="code-pill">NSPrivacyCollectedDataTypes = []</span>).
@@ -72,24 +92,24 @@
       </section>
 
       <section class="doc-section">
-        <h2>2. Location Data</h2>
-        <p>
+        <h2 data-i18n="privacy.s2.title">2. Location Data</h2>
+        <p data-i18n="privacy.s2.p1">
           When you grant location permission, Anchor reads your device's location solely on-device through Apple
           CoreLocation to compute straight-line distance, compass bearing, arrival detection, and widget display.
         </p>
         <ul>
-          <li>Your live location is <strong>never uploaded</strong> to any developer server and is never sold or shared with advertisers.</li>
-          <li>You may revoke location permission at any time in <strong>iOS Settings &rarr; Privacy &amp; Security &rarr; Location Services &rarr; Anchor</strong>.</li>
-          <li>Revoking location permission immediately stops location access and clears live location readouts from Anchor widgets.</li>
+          <li data-i18n-html="privacy.s2.li1">Your live location is <strong>never uploaded</strong> to any developer server and is never sold or shared with advertisers.</li>
+          <li data-i18n-html="privacy.s2.li2">You may revoke location permission at any time in <strong>iOS Settings &rarr; Privacy &amp; Security &rarr; Location Services &rarr; Anchor</strong>.</li>
+          <li data-i18n="privacy.s2.li3">Revoking location permission immediately stops location access and clears live location readouts from Anchor widgets.</li>
         </ul>
       </section>
 
       <section class="doc-section">
-        <h2>3. Anchors, Notes &amp; Visit Postmarks</h2>
-        <p>
+        <h2 data-i18n="privacy.s3.title">3. Anchors, Notes &amp; Visit Postmarks</h2>
+        <p data-i18n="privacy.s3.p1">
           Your saved anchors, place names, coordinates, personal notes, and visit postmarks are stored locally on your device.
         </p>
-        <p>
+        <p data-i18n-html="privacy.s3.p2">
           If you choose to turn on <strong>iCloud Sync</strong>, your data syncs across your personal Apple devices exclusively
           through your own <strong>Apple iCloud Private Database (CloudKit Private Database)</strong>. The developer of Anchor
           has no access to and cannot view, read, or recover data stored in your private iCloud database.
@@ -97,43 +117,43 @@
       </section>
 
       <section class="doc-section">
-        <h2>4. Remote Weather &amp; Atmosphere (Optional)</h2>
-        <p>
+        <h2 data-i18n="privacy.s4.title">4. Remote Weather &amp; Atmosphere (Optional)</h2>
+        <p data-i18n-html="privacy.s4.p1">
           Anchor offers an optional feature that displays remote weather and atmosphere for your saved destinations.
           When enabled, Anchor sends <strong>only the geographic coordinates of your saved destination anchor</strong>—never
           your own live location—directly to <strong>Apple WeatherKit</strong>, and caches the response locally on your device.
         </p>
-        <p>
+        <p data-i18n="privacy.s4.p2">
           You can disable Remote Weather at any time in Anchor's in-app Settings.
         </p>
       </section>
 
       <section class="doc-section">
-        <h2>5. Maps, Search &amp; Routes</h2>
-        <p>
+        <h2 data-i18n="privacy.s5.title">5. Maps, Search &amp; Routes</h2>
+        <p data-i18n-html="privacy.s5.p1">
           To help you find places quickly and privately, Anchor combines a built-in offline global city index (derived from
           GeoNames, licensed under CC BY 4.0) with <strong>Apple MapKit</strong> for online place search, map rendering,
           and route estimates.
         </p>
-        <p>
+        <p data-i18n="privacy.s5.p2">
           Any online search, map tile, or route request sent through Apple MapKit is processed directly by Apple in accordance
           with Apple's Privacy Policy.
         </p>
       </section>
 
       <section class="doc-section">
-        <h2>6. Postcards, Camera, Photos &amp; Share Extension</h2>
+        <h2 data-i18n="privacy.s6.title">6. Postcards, Camera, Photos &amp; Share Extension</h2>
         <ul>
-          <li><strong>Distance Postcards:</strong> Postcard images are generated locally on your device only when you explicitly create or share one. QR codes are disabled by default, and dedicated toggles let you hide your departure direction and personal notes before exporting.</li>
-          <li><strong>Share Extension:</strong> External links or places are imported only when you actively select Anchor in the iOS Share Sheet.</li>
-          <li><strong>Camera (Optional):</strong> Requested only if you choose to scan a QR code on a shared Anchor postcard. Camera frames are processed strictly on-device and are never stored or transmitted.</li>
-          <li><strong>Photo Library Add-Only (Optional):</strong> Requested only when you choose to save a generated postcard to your Photos library. Anchor does not read your existing photo library.</li>
+          <li data-i18n-html="privacy.s6.li1"><strong>Distance Postcards:</strong> Postcard images are generated locally on your device only when you explicitly create or share one. QR codes are disabled by default, and dedicated toggles let you hide your departure direction and personal notes before exporting.</li>
+          <li data-i18n-html="privacy.s6.li2"><strong>Share Extension:</strong> External links or places are imported only when you actively select Anchor in the iOS Share Sheet.</li>
+          <li data-i18n-html="privacy.s6.li3"><strong>Camera (Optional):</strong> Requested only if you choose to scan a QR code on a shared Anchor postcard. Camera frames are processed strictly on-device and are never stored or transmitted.</li>
+          <li data-i18n-html="privacy.s6.li4"><strong>Photo Library Add-Only (Optional):</strong> Requested only when you choose to save a generated postcard to your Photos library. Anchor does not read your existing photo library.</li>
         </ul>
       </section>
 
       <section class="doc-section">
-        <h2>7. On-Device Shared Storage (UserDefaults &amp; App Group)</h2>
-        <p>
+        <h2 data-i18n="privacy.s7.title">7. On-Device Shared Storage (UserDefaults &amp; App Group)</h2>
+        <p data-i18n-html="privacy.s7.p1">
           In accordance with our Apple Privacy Manifest (<span class="code-pill">NSPrivacyAccessedAPICategoryUserDefaults</span>,
           reasons <span class="code-pill">CA92.1</span> and <span class="code-pill">1C8F.1</span>), Anchor uses local
           UserDefaults and an Apple App Group container solely to persist your preferences (such as distance units, appearance,
@@ -143,45 +163,45 @@
       </section>
 
       <section class="doc-section">
-        <h2>8. Data Deletion &amp; Your Control</h2>
-        <p>
+        <h2 data-i18n="privacy.s8.title">8. Data Deletion &amp; Your Control</h2>
+        <p data-i18n="privacy.s8.p1">
           You remain in full control of all data created in Anchor:
         </p>
         <ul>
-          <li>Delete individual anchors, notes, or visit postmarks at any time inside the app.</li>
-          <li>Remove all local app data by uninstalling Anchor from your device.</li>
-          <li>Disable iCloud Sync in Anchor Settings or delete Anchor's iCloud data in <strong>iOS Settings &rarr; Apple Account &rarr; iCloud</strong>.</li>
+          <li data-i18n="privacy.s8.li1">Delete individual anchors, notes, or visit postmarks at any time inside the app.</li>
+          <li data-i18n="privacy.s8.li2">Remove all local app data by uninstalling Anchor from your device.</li>
+          <li data-i18n-html="privacy.s8.li3">Disable iCloud Sync in Anchor Settings or delete Anchor's iCloud data in <strong>iOS Settings &rarr; Apple Account &rarr; iCloud</strong>.</li>
         </ul>
       </section>
 
       <section class="doc-section">
-        <h2>9. Children's Privacy</h2>
-        <p>
+        <h2 data-i18n="privacy.s9.title">9. Children's Privacy</h2>
+        <p data-i18n="privacy.s9.p1">
           Anchor does not collect personal information from any user, and therefore does not knowingly collect personal
           data from children under the age of 13 (or the applicable age of digital consent in your jurisdiction).
         </p>
       </section>
 
       <section class="doc-section">
-        <h2>10. Changes to This Policy</h2>
-        <p>
+        <h2 data-i18n="privacy.s10.title">10. Changes to This Policy</h2>
+        <p data-i18n="privacy.s10.p1">
           We may update this Privacy Policy from time to time to reflect app updates or legal requirements. Any changes will
           be published on this page with an updated Effective Date.
         </p>
       </section>
 
       <section class="doc-section">
-        <h2>11. Contact</h2>
-        <p>
+        <h2 data-i18n="privacy.s11.title">11. Contact</h2>
+        <p data-i18n-html="privacy.s11.p1">
           If you have any questions about this Privacy Policy or how Anchor handles your information, please contact us at
           <a class="inline-link" href="mailto:lin7946dev@outlook.com">lin7946dev@outlook.com</a>.
         </p>
       </section>
     </article>
 
-    <div class="related-links" aria-label="Related pages">
-      <a class="pill-link" href="../terms/">Terms of Use &rarr;</a>
-      <a class="pill-link" href="../support/">Support &amp; FAQ &rarr;</a>
+    <div class="related-links" aria-label="Related pages" data-i18n-aria="common.relatedAria">
+      <a class="pill-link" href="../terms/" data-i18n="privacy.related.terms">Terms of Use &rarr;</a>
+      <a class="pill-link" href="../support/" data-i18n="privacy.related.support">Support &amp; FAQ &rarr;</a>
     </div>
   </main>
 
@@ -189,13 +209,14 @@
     <div class="footer-inner">
       <span>© 2026 Anchor</span>
       <div class="footer-links">
-        <a href="../">Overview</a>
-        <a href="../privacy/">Privacy Policy</a>
-        <a href="../terms/">Terms of Use</a>
-        <a href="../support/">Support</a>
+        <a href="../" data-i18n="common.footer.overview">Overview</a>
+        <a href="../privacy/" data-i18n="common.footer.privacy">Privacy Policy</a>
+        <a href="../terms/" data-i18n="common.footer.terms">Terms of Use</a>
+        <a href="../support/" data-i18n="common.footer.support">Support</a>
         <a href="mailto:lin7946dev@outlook.com">lin7946dev@outlook.com</a>
       </div>
     </div>
   </footer>
+  <script src="../i18n.js"></script>
 </body>
 </html>

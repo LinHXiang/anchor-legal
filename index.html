@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page="home">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,11 +9,14 @@
   <meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0E0E11" media="(prefers-color-scheme: dark)">
   <link rel="stylesheet" href="./styles.css">
+  <script>
+    (function(){try{var m=function(v){if(!v)return"";var s=String(v).trim().toLowerCase().replace(/_/g,"-");if(s==="zh-hant"||s.indexOf("zh-hant-")===0||s==="zh-tw"||s==="zh-hk"||s==="zh-mo"||s==="zh-cht")return"zh-Hant";if(s==="zh-hans"||s.indexOf("zh-hans-")===0||s==="zh-cn"||s==="zh-sg"||s==="zh-chs"||s==="zh")return"zh-Hans";if(s==="ja"||s.indexOf("ja-")===0)return"ja";if(s==="ko"||s.indexOf("ko-")===0)return"ko";if(s==="en"||s.indexOf("en-")===0)return"en";return"";};var p=new URLSearchParams(location.search).get("lang"),l=m(p);if(!l){try{l=m(localStorage.getItem("anchor_legal_lang"));}catch(e){}}if(!l){var nav=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];for(var i=0;i<nav.length;i++){l=m(nav[i]);if(l)break;}}l=l||"en";document.documentElement.lang=l;if(l!=="en"){document.documentElement.classList.add("i18n-pending");setTimeout(function(){document.documentElement.classList.remove("i18n-pending");},800);}}catch(e){}})();
+  </script>
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="./" aria-label="Anchor Home">
+      <a class="brand" href="./" aria-label="Anchor Home" data-i18n-aria="common.brandHomeAria">
         <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
           <defs>
             <mask id="anchor-ring-cutout">
@@ -24,59 +27,76 @@
           <circle cx="14" cy="14" r="9.5" stroke="currentColor" stroke-width="4.2" mask="url(#anchor-ring-cutout)" />
           <circle cx="14" cy="14" r="2.7" fill="currentColor" />
         </svg>
-        <span class="brand-wordmark">Anchor</span>
+        <span class="brand-wordmark" data-i18n="common.brandName">Anchor</span>
       </a>
-      <nav class="site-nav" aria-label="Primary">
-        <a href="./privacy/">Privacy</a>
-        <a href="./terms/">Terms</a>
-        <a href="./support/">Support</a>
+      <nav class="site-nav" aria-label="Primary" data-i18n-aria="common.navAria">
+        <a href="./privacy/" data-i18n="common.nav.privacy">Privacy</a>
+        <a href="./terms/" data-i18n="common.nav.terms">Terms</a>
+        <a href="./support/" data-i18n="common.nav.support">Support</a>
       </nav>
+      <div class="lang-switcher">
+        <svg class="lang-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.25" />
+          <ellipse cx="8" cy="8" rx="2.9" ry="6.25" stroke="currentColor" stroke-width="1.25" />
+          <path d="M2.2 6h11.6M2.2 10h11.6" stroke="currentColor" stroke-width="1.25" />
+        </svg>
+        <select class="lang-select" id="lang-select" aria-label="Language" data-i18n-aria="common.langAria">
+          <option value="en">English</option>
+          <option value="zh-Hans">简体中文</option>
+          <option value="zh-Hant">繁體中文</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+        </select>
+        <svg class="lang-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
     </div>
   </header>
 
   <main class="site-main">
     <section class="hero">
-      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>iOS App · Legal &amp; Support</p>
-      <h1>Anchor · Heart's Compass</h1>
-      <p class="hero-lead">
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="home.hero.eyebrow">iOS App · Legal &amp; Support</span></p>
+      <h1 data-i18n="home.hero.title">Anchor · Heart's Compass</h1>
+      <p class="hero-lead" data-i18n="home.hero.lead">
         A quiet compass for the places and people you care about—showing bearing, straight-line distance,
         visit postmarks, and distant moments privately on your iPhone and iPad.
       </p>
     </section>
 
-    <section class="card-grid" aria-label="Documentation">
+    <section class="card-grid" aria-label="Documentation" data-i18n-aria="home.cards.aria">
       <a class="nav-card" href="./privacy/">
         <div>
           <span class="card-index">01</span>
-          <h2>Privacy Policy</h2>
-          <p>Zero tracking, no developer servers, on-device location calculation, and optional private iCloud sync.</p>
+          <h2 data-i18n="home.cards.privacy.title">Privacy Policy</h2>
+          <p data-i18n="home.cards.privacy.desc">Zero tracking, no developer servers, on-device location calculation, and optional private iCloud sync.</p>
         </div>
-        <span class="card-link-cue">Read Policy <span class="arrow" aria-hidden="true">&rarr;</span></span>
+        <span class="card-link-cue"><span data-i18n="home.cards.privacy.cta">Read Policy</span> <span class="arrow" aria-hidden="true">&rarr;</span></span>
       </a>
 
       <a class="nav-card" href="./terms/">
         <div>
           <span class="card-index">02</span>
-          <h2>Terms of Use</h2>
-          <p>App Store license terms, spatial &amp; safety disclaimer, sharing responsibility, and attributions.</p>
+          <h2 data-i18n="home.cards.terms.title">Terms of Use</h2>
+          <p data-i18n="home.cards.terms.desc">App Store license terms, spatial &amp; safety disclaimer, sharing responsibility, and attributions.</p>
         </div>
-        <span class="card-link-cue">Read Terms <span class="arrow" aria-hidden="true">&rarr;</span></span>
+        <span class="card-link-cue"><span data-i18n="home.cards.terms.cta">Read Terms</span> <span class="arrow" aria-hidden="true">&rarr;</span></span>
       </a>
 
       <a class="nav-card" href="./support/">
         <div>
           <span class="card-index">03</span>
-          <h2>Support &amp; FAQ</h2>
-          <p>Guides for Home &amp; Lock Screen widgets, compass accuracy, iCloud sync, importing places, and contact.</p>
+          <h2 data-i18n="home.cards.support.title">Support &amp; FAQ</h2>
+          <p data-i18n="home.cards.support.desc">Guides for Home &amp; Lock Screen widgets, compass accuracy, iCloud sync, importing places, and contact.</p>
         </div>
-        <span class="card-link-cue">Get Support <span class="arrow" aria-hidden="true">&rarr;</span></span>
+        <span class="card-link-cue"><span data-i18n="home.cards.support.cta">Get Support</span> <span class="arrow" aria-hidden="true">&rarr;</span></span>
       </a>
     </section>
 
-    <section class="contact-card" aria-label="Contact">
+    <section class="contact-card" aria-label="Contact" data-i18n-aria="home.contact.aria">
       <div>
-        <h2>Need help with Anchor?</h2>
-        <p>Questions, feedback, or privacy inquiries are always welcome by email.</p>
+        <h2 data-i18n="home.contact.title">Need help with Anchor?</h2>
+        <p data-i18n="home.contact.desc">Questions, feedback, or privacy inquiries are always welcome by email.</p>
       </div>
       <a class="button-primary" href="mailto:lin7946dev@outlook.com">
         <span class="accent-dot" aria-hidden="true"></span>
@@ -89,12 +109,13 @@
     <div class="footer-inner">
       <span>© 2026 Anchor</span>
       <div class="footer-links">
-        <a href="./privacy/">Privacy Policy</a>
-        <a href="./terms/">Terms of Use</a>
-        <a href="./support/">Support</a>
+        <a href="./privacy/" data-i18n="common.footer.privacy">Privacy Policy</a>
+        <a href="./terms/" data-i18n="common.footer.terms">Terms of Use</a>
+        <a href="./support/" data-i18n="common.footer.support">Support</a>
         <a href="mailto:lin7946dev@outlook.com">lin7946dev@outlook.com</a>
       </div>
     </div>
   </footer>
+  <script src="./i18n.js"></script>
 </body>
 </html>

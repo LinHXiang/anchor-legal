@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page="terms">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,11 +9,14 @@
   <meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0E0E11" media="(prefers-color-scheme: dark)">
   <link rel="stylesheet" href="../styles.css">
+  <script>
+    (function(){try{var m=function(v){if(!v)return"";var s=String(v).trim().toLowerCase().replace(/_/g,"-");if(s==="zh-hant"||s.indexOf("zh-hant-")===0||s==="zh-tw"||s==="zh-hk"||s==="zh-mo"||s==="zh-cht")return"zh-Hant";if(s==="zh-hans"||s.indexOf("zh-hans-")===0||s==="zh-cn"||s==="zh-sg"||s==="zh-chs"||s==="zh")return"zh-Hans";if(s==="ja"||s.indexOf("ja-")===0)return"ja";if(s==="ko"||s.indexOf("ko-")===0)return"ko";if(s==="en"||s.indexOf("en-")===0)return"en";return"";};var p=new URLSearchParams(location.search).get("lang"),l=m(p);if(!l){try{l=m(localStorage.getItem("anchor_legal_lang"));}catch(e){}}if(!l){var nav=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];for(var i=0;i<nav.length;i++){l=m(nav[i]);if(l)break;}}l=l||"en";document.documentElement.lang=l;if(l!=="en"){document.documentElement.classList.add("i18n-pending");setTimeout(function(){document.documentElement.classList.remove("i18n-pending");},800);}}catch(e){}})();
+  </script>
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="../" aria-label="Anchor Home">
+      <a class="brand" href="../" aria-label="Anchor Home" data-i18n-aria="common.brandHomeAria">
         <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
           <defs>
             <mask id="anchor-ring-cutout">
@@ -24,38 +27,55 @@
           <circle cx="14" cy="14" r="9.5" stroke="currentColor" stroke-width="4.2" mask="url(#anchor-ring-cutout)" />
           <circle cx="14" cy="14" r="2.7" fill="currentColor" />
         </svg>
-        <span class="brand-wordmark">Anchor</span>
+        <span class="brand-wordmark" data-i18n="common.brandName">Anchor</span>
       </a>
-      <nav class="site-nav" aria-label="Primary">
-        <a href="../privacy/">Privacy</a>
-        <a href="../terms/" aria-current="page">Terms</a>
-        <a href="../support/">Support</a>
+      <nav class="site-nav" aria-label="Primary" data-i18n-aria="common.navAria">
+        <a href="../privacy/" data-i18n="common.nav.privacy">Privacy</a>
+        <a href="../terms/" aria-current="page" data-i18n="common.nav.terms">Terms</a>
+        <a href="../support/" data-i18n="common.nav.support">Support</a>
       </nav>
+      <div class="lang-switcher">
+        <svg class="lang-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.25" />
+          <ellipse cx="8" cy="8" rx="2.9" ry="6.25" stroke="currentColor" stroke-width="1.25" />
+          <path d="M2.2 6h11.6M2.2 10h11.6" stroke="currentColor" stroke-width="1.25" />
+        </svg>
+        <select class="lang-select" id="lang-select" aria-label="Language" data-i18n-aria="common.langAria">
+          <option value="en">English</option>
+          <option value="zh-Hans">简体中文</option>
+          <option value="zh-Hant">繁體中文</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+        </select>
+        <svg class="lang-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
     </div>
   </header>
 
   <main class="site-main">
     <section class="hero">
-      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Legal · 02</p>
-      <h1>Terms of Use</h1>
-      <p class="hero-lead">
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="terms.hero.eyebrow">Legal · 02</span></p>
+      <h1 data-i18n="terms.hero.title">Terms of Use</h1>
+      <p class="hero-lead" data-i18n="terms.hero.lead">
         Please read these terms and the spatial safety disclaimer carefully before using Anchor · Heart's Compass.
       </p>
       <div class="meta-row">
-        <span><strong>Product:</strong> Anchor · Heart's Compass (iOS)</span>
-        <span><strong>Effective Date:</strong> December 12, 2026</span>
+        <span data-i18n-html="terms.hero.metaProduct"><strong>Product:</strong> Anchor · Heart's Compass (iOS)</span>
+        <span data-i18n-html="terms.hero.metaDate"><strong>Effective Date:</strong> December 12, 2026</span>
       </div>
     </section>
 
-    <section class="callout-warning" role="note" aria-label="Important Spatial and Safety Disclaimer">
-      <span class="callout-label">Important Spatial &amp; Safety Disclaimer</span>
-      <h2>For Personal Reflection &amp; Reference Only — Not for Safety-Critical Navigation</h2>
-      <p>
+    <section class="callout-warning" role="note" aria-label="Important Spatial and Safety Disclaimer" data-i18n-aria="terms.disclaimer.aria">
+      <span class="callout-label" data-i18n="terms.disclaimer.label">Important Spatial &amp; Safety Disclaimer</span>
+      <h2 data-i18n="terms.disclaimer.title">For Personal Reflection &amp; Reference Only — Not for Safety-Critical Navigation</h2>
+      <p data-i18n="terms.disclaimer.p1">
         Compass bearings, straight-line and estimated distances, arrival notifications, visit postmarks, and remote
         destination weather in Anchor are provided strictly for personal keepsakes, emotional reflection, and casual
         reference.
       </p>
-      <p>
+      <p data-i18n-html="terms.disclaimer.p2">
         <strong>Do not use Anchor for automotive, cycling, or pedestrian safety navigation, aviation, maritime or marine
         navigation, wilderness survival, surveying, or emergency rescue.</strong> Magnetic interference, metallic structures,
         magnetic cases or accessories, indoor signal attenuation, sensor calibration state, and GPS drift can significantly
@@ -66,14 +86,14 @@
 
     <article>
       <section class="doc-section">
-        <h2>1. License &amp; Apple Standard EULA</h2>
-        <p>
+        <h2 data-i18n="terms.s1.title">1. License &amp; Apple Standard EULA</h2>
+        <p data-i18n-html="terms.s1.p1">
           <strong>Anchor · Heart's Compass</strong> is a paid iOS application licensed, not sold, to you by the developer
           of Anchor through the Apple App Store. By downloading or using Anchor, you agree to these Terms of Use in
           addition to Apple's
           <a class="inline-link" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener noreferrer">Licensed Application End User License Agreement (Standard EULA)</a>.
         </p>
-        <p>
+        <p data-i18n="terms.s1.p2">
           Purchases, billing, family sharing eligibility, and refund requests are handled exclusively by Apple under
           the Apple Media Services Terms and Conditions. In the event of any conflict between these Terms and Apple's
           Standard EULA regarding App Store licensing or Apple's role as distributor, Apple's Standard EULA governs.
@@ -81,12 +101,12 @@
       </section>
 
       <section class="doc-section">
-        <h2>2. User Content &amp; Sharing Responsibility</h2>
-        <p>
+        <h2 data-i18n="terms.s2.title">2. User Content &amp; Sharing Responsibility</h2>
+        <p data-i18n="terms.s2.p1">
           You retain full ownership of all anchors, coordinates, personal notes, visit postmarks, and Distance Postcards
           you create in Anchor.
         </p>
-        <p>
+        <p data-i18n="terms.s2.p2">
           When you choose to export or share a Distance Postcard or place link, you are solely responsible for reviewing
           the details included (such as coordinates, departure direction, personal notes, or optional QR codes) and for
           respecting the privacy, consent, and safety of yourself and others.
@@ -94,38 +114,38 @@
       </section>
 
       <section class="doc-section">
-        <h2>3. Third-Party Services &amp; Open-Source Attributions</h2>
-        <p>
+        <h2 data-i18n="terms.s3.title">3. Third-Party Services &amp; Open-Source Attributions</h2>
+        <p data-i18n="terms.s3.p1">
           Anchor integrates select Apple system services and open-licensed resources. Availability and accuracy of
           network-based Apple services depend on your device connectivity and Apple's service status.
         </p>
         <ul class="attribution-list">
           <li class="attribution-item">
-            <strong>Apple MapKit</strong>
-            <span>Maps, online place search, and route estimates provided by Apple Inc.</span>
+            <strong data-i18n="terms.s3.attr1.title">Apple MapKit</strong>
+            <span data-i18n="terms.s3.attr1.desc">Maps, online place search, and route estimates provided by Apple Inc.</span>
           </li>
           <li class="attribution-item">
-            <strong>Apple WeatherKit</strong>
-            <span>Optional destination weather data provided by Apple Inc.</span>
+            <strong data-i18n="terms.s3.attr2.title">Apple WeatherKit</strong>
+            <span data-i18n="terms.s3.attr2.desc">Optional destination weather data provided by Apple Inc.</span>
           </li>
           <li class="attribution-item">
-            <strong>Apple iCloud (CloudKit)</strong>
-            <span>Optional cross-device sync stored in your personal Apple iCloud Private Database.</span>
+            <strong data-i18n="terms.s3.attr3.title">Apple iCloud (CloudKit)</strong>
+            <span data-i18n="terms.s3.attr3.desc">Optional cross-device sync stored in your personal Apple iCloud Private Database.</span>
           </li>
           <li class="attribution-item">
-            <strong>GeoNames (CC BY 4.0)</strong>
-            <span>Built-in offline global city index derived from GeoNames geographical data, licensed under the Creative Commons Attribution 4.0 International License.</span>
+            <strong data-i18n="terms.s3.attr4.title">GeoNames (CC BY 4.0)</strong>
+            <span data-i18n="terms.s3.attr4.desc">Built-in offline global city index derived from GeoNames geographical data, licensed under the Creative Commons Attribution 4.0 International License.</span>
           </li>
           <li class="attribution-item">
-            <strong>Outfit Font (SIL OFL 1.1)</strong>
-            <span>Typography in Anchor includes the Outfit typeface, licensed under the SIL Open Font License, Version 1.1.</span>
+            <strong data-i18n="terms.s3.attr5.title">Outfit Font (SIL OFL 1.1)</strong>
+            <span data-i18n="terms.s3.attr5.desc">Typography in Anchor includes the Outfit typeface, licensed under the SIL Open Font License, Version 1.1.</span>
           </li>
         </ul>
       </section>
 
       <section class="doc-section">
-        <h2>4. Disclaimer of Warranties</h2>
-        <p>
+        <h2 data-i18n="terms.s4.title">4. Disclaimer of Warranties</h2>
+        <p data-i18n-html="terms.s4.p1">
           To the maximum extent permitted by applicable law, Anchor is provided on an <strong>"AS IS"</strong> and
           <strong>"AS AVAILABLE"</strong> basis without warranties of any kind, whether express, implied, or statutory,
           including implied warranties of merchantability, fitness for a particular purpose, accuracy, or non-infringement.
@@ -134,8 +154,8 @@
       </section>
 
       <section class="doc-section">
-        <h2>5. Limitation of Liability</h2>
-        <p>
+        <h2 data-i18n="terms.s5.title">5. Limitation of Liability</h2>
+        <p data-i18n="terms.s5.p1">
           To the maximum extent permitted by applicable law, the developer of Anchor shall not be liable for any indirect,
           incidental, special, consequential, or punitive damages, or for any personal injury, property damage, or loss of
           data arising from your use of—or inability to use—Anchor, including any reliance on directional bearings, distance
@@ -144,25 +164,25 @@
       </section>
 
       <section class="doc-section">
-        <h2>6. Changes to These Terms</h2>
-        <p>
+        <h2 data-i18n="terms.s6.title">6. Changes to These Terms</h2>
+        <p data-i18n="terms.s6.p1">
           We may update these Terms of Use from time to time. Updated terms take effect when posted on this page with a
           revised Effective Date. Continued use of Anchor after an update constitutes acceptance of the revised Terms.
         </p>
       </section>
 
       <section class="doc-section">
-        <h2>7. Contact</h2>
-        <p>
+        <h2 data-i18n="terms.s7.title">7. Contact</h2>
+        <p data-i18n-html="terms.s7.p1">
           For questions regarding these Terms of Use, licensing, or attributions, please contact
           <a class="inline-link" href="mailto:lin7946dev@outlook.com">lin7946dev@outlook.com</a>.
         </p>
       </section>
     </article>
 
-    <div class="related-links" aria-label="Related pages">
-      <a class="pill-link" href="../privacy/">Privacy Policy &rarr;</a>
-      <a class="pill-link" href="../support/">Support &amp; FAQ &rarr;</a>
+    <div class="related-links" aria-label="Related pages" data-i18n-aria="common.relatedAria">
+      <a class="pill-link" href="../privacy/" data-i18n="terms.related.privacy">Privacy Policy &rarr;</a>
+      <a class="pill-link" href="../support/" data-i18n="terms.related.support">Support &amp; FAQ &rarr;</a>
     </div>
   </main>
 
@@ -170,13 +190,14 @@
     <div class="footer-inner">
       <span>© 2026 Anchor</span>
       <div class="footer-links">
-        <a href="../">Overview</a>
-        <a href="../privacy/">Privacy Policy</a>
-        <a href="../terms/">Terms of Use</a>
-        <a href="../support/">Support</a>
+        <a href="../" data-i18n="common.footer.overview">Overview</a>
+        <a href="../privacy/" data-i18n="common.footer.privacy">Privacy Policy</a>
+        <a href="../terms/" data-i18n="common.footer.terms">Terms of Use</a>
+        <a href="../support/" data-i18n="common.footer.support">Support</a>
         <a href="mailto:lin7946dev@outlook.com">lin7946dev@outlook.com</a>
       </div>
     </div>
   </footer>
+  <script src="../i18n.js"></script>
 </body>
 </html>

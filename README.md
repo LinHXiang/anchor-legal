@@ -1,6 +1,6 @@
 # Anchor · Heart's Compass — Legal & Support Site
 
-Static English legal and support website for **Anchor · Heart's Compass** (iOS App).
+Static 5-language (`en`, `zh-Hans`, `zh-Hant`, `ja`, `ko`) legal and support website for **Anchor · Heart's Compass** (iOS App), with static English source fallback for crawlers and no-JS environments.
 
 ## Live Routes
 
@@ -14,7 +14,8 @@ Static English legal and support website for **Anchor · Heart's Compass** (iOS 
 ## Design & Architecture
 
 - **Zero external dependencies**: No third-party fonts, scripts, CDNs, or build steps.
-- **Pure relative paths**: All stylesheets and navigation links use relative paths (`./styles.css`, `../styles.css`, `./privacy/`, `../terms/`, etc.) so the entire site is portable without modifying a single line of HTML or CSS.
+- **Native 5-language i18n (`i18n.js`)**: Supports `en`, `zh-Hans`, `zh-Hant`, `ja`, and `ko` via `?lang=` query parameter, `localStorage` (`anchor_legal_lang`), and browser `navigator.languages` auto-detection, with full static English HTML fallback.
+- **Pure relative paths**: All stylesheets, scripts, and navigation links use relative paths (`./styles.css`, `../styles.css`, `./i18n.js`, `../i18n.js`, `./privacy/`, `../terms/`, etc.) so the entire site is portable without modifying a single line of HTML, CSS, or JS.
 - **Adaptive theme**: Automatically follows system Light (`Porcelain White`) and Dark (`Obsidian Halo`) appearance via `@media (prefers-color-scheme: dark)`.
 - **Jekyll disabled**: Includes `.nojekyll` so GitHub Pages serves files verbatim.
 

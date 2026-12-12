@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page="support">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,11 +9,14 @@
   <meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0E0E11" media="(prefers-color-scheme: dark)">
   <link rel="stylesheet" href="../styles.css">
+  <script>
+    (function(){try{var m=function(v){if(!v)return"";var s=String(v).trim().toLowerCase().replace(/_/g,"-");if(s==="zh-hant"||s.indexOf("zh-hant-")===0||s==="zh-tw"||s==="zh-hk"||s==="zh-mo"||s==="zh-cht")return"zh-Hant";if(s==="zh-hans"||s.indexOf("zh-hans-")===0||s==="zh-cn"||s==="zh-sg"||s==="zh-chs"||s==="zh")return"zh-Hans";if(s==="ja"||s.indexOf("ja-")===0)return"ja";if(s==="ko"||s.indexOf("ko-")===0)return"ko";if(s==="en"||s.indexOf("en-")===0)return"en";return"";};var p=new URLSearchParams(location.search).get("lang"),l=m(p);if(!l){try{l=m(localStorage.getItem("anchor_legal_lang"));}catch(e){}}if(!l){var nav=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];for(var i=0;i<nav.length;i++){l=m(nav[i]);if(l)break;}}l=l||"en";document.documentElement.lang=l;if(l!=="en"){document.documentElement.classList.add("i18n-pending");setTimeout(function(){document.documentElement.classList.remove("i18n-pending");},800);}}catch(e){}})();
+  </script>
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="../" aria-label="Anchor Home">
+      <a class="brand" href="../" aria-label="Anchor Home" data-i18n-aria="common.brandHomeAria">
         <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
           <defs>
             <mask id="anchor-ring-cutout">
@@ -24,29 +27,46 @@
           <circle cx="14" cy="14" r="9.5" stroke="currentColor" stroke-width="4.2" mask="url(#anchor-ring-cutout)" />
           <circle cx="14" cy="14" r="2.7" fill="currentColor" />
         </svg>
-        <span class="brand-wordmark">Anchor</span>
+        <span class="brand-wordmark" data-i18n="common.brandName">Anchor</span>
       </a>
-      <nav class="site-nav" aria-label="Primary">
-        <a href="../privacy/">Privacy</a>
-        <a href="../terms/">Terms</a>
-        <a href="../support/" aria-current="page">Support</a>
+      <nav class="site-nav" aria-label="Primary" data-i18n-aria="common.navAria">
+        <a href="../privacy/" data-i18n="common.nav.privacy">Privacy</a>
+        <a href="../terms/" data-i18n="common.nav.terms">Terms</a>
+        <a href="../support/" aria-current="page" data-i18n="common.nav.support">Support</a>
       </nav>
+      <div class="lang-switcher">
+        <svg class="lang-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.25" />
+          <ellipse cx="8" cy="8" rx="2.9" ry="6.25" stroke="currentColor" stroke-width="1.25" />
+          <path d="M2.2 6h11.6M2.2 10h11.6" stroke="currentColor" stroke-width="1.25" />
+        </svg>
+        <select class="lang-select" id="lang-select" aria-label="Language" data-i18n-aria="common.langAria">
+          <option value="en">English</option>
+          <option value="zh-Hans">简体中文</option>
+          <option value="zh-Hant">繁體中文</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+        </select>
+        <svg class="lang-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
     </div>
   </header>
 
   <main class="site-main">
     <section class="hero">
-      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Support · 03</p>
-      <h1>Support &amp; FAQ</h1>
-      <p class="hero-lead">
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="support.hero.eyebrow">Support · 03</span></p>
+      <h1 data-i18n="support.hero.title">Support &amp; FAQ</h1>
+      <p class="hero-lead" data-i18n="support.hero.lead">
         Answers to common questions about Anchor · Heart's Compass, plus direct email support.
       </p>
     </section>
 
-    <section class="contact-card" aria-label="Contact Support">
+    <section class="contact-card" aria-label="Contact Support" data-i18n-aria="support.contact.aria">
       <div>
-        <h2>Direct Support</h2>
-        <p>Include your iOS version, device model, and a short description of what happened so we can help quickly.</p>
+        <h2 data-i18n="support.contact.title">Direct Support</h2>
+        <p data-i18n="support.contact.desc">Include your iOS version, device model, and a short description of what happened so we can help quickly.</p>
       </div>
       <a class="button-primary" href="mailto:lin7946dev@outlook.com?subject=Anchor%20Support">
         <span class="accent-dot" aria-hidden="true"></span>
@@ -54,15 +74,15 @@
       </a>
     </section>
 
-    <section aria-label="Frequently Asked Questions">
-      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Frequently Asked Questions</p>
+    <section aria-label="Frequently Asked Questions" data-i18n-aria="support.faq.aria">
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="support.faq.eyebrow">Frequently Asked Questions</span></p>
       <div class="faq-list">
         <article class="faq-item">
           <div class="faq-head">
             <span class="faq-num">01</span>
-            <h3>Adding Home &amp; Lock Screen Widgets</h3>
+            <h3 data-i18n="support.faq.q1.title">Adding Home &amp; Lock Screen Widgets</h3>
           </div>
-          <p>
+          <p data-i18n-html="support.faq.q1.body">
             On your Home Screen, touch and hold an empty area, tap <strong>Edit &rarr; Add Widget</strong> (or the
             <strong>+</strong> button), search for <strong>Anchor</strong>, and select your preferred widget size.
             On the Lock Screen, touch and hold the Lock Screen, tap <strong>Customize</strong>, choose the widget area,
@@ -74,9 +94,9 @@
         <article class="faq-item">
           <div class="faq-head">
             <span class="faq-num">02</span>
-            <h3>Location &amp; Compass Accuracy</h3>
+            <h3 data-i18n="support.faq.q2.title">Location &amp; Compass Accuracy</h3>
           </div>
-          <p>
+          <p data-i18n-html="support.faq.q2.body">
             Anchor uses <strong>While Using the App</strong> location permission and your iPhone's built-in magnetometer
             to calculate bearing and distance on-device. If the needle feels steady-off or jittery, step away from
             magnetic mounts, MagSafe accessories, or steel structures, make sure <strong>Compass Calibration</strong> is
@@ -88,9 +108,9 @@
         <article class="faq-item">
           <div class="faq-head">
             <span class="faq-num">03</span>
-            <h3>iCloud Sync across iPhone &amp; iPad</h3>
+            <h3 data-i18n="support.faq.q3.title">iCloud Sync across iPhone &amp; iPad</h3>
           </div>
-          <p>
+          <p data-i18n-html="support.faq.q3.body">
             Turn on <strong>iCloud Sync</strong> in Anchor's Settings tab while signed in to the same Apple Account with
             iCloud Drive enabled on each device. Your anchors, personal notes, and visit postmarks sync automatically
             through your personal Apple iCloud Private Database. If a change does not appear right away, check that both
@@ -101,9 +121,9 @@
         <article class="faq-item">
           <div class="faq-head">
             <span class="faq-num">04</span>
-            <h3>Importing Places from Maps Apps</h3>
+            <h3 data-i18n="support.faq.q4.title">Importing Places from Maps Apps</h3>
           </div>
-          <p>
+          <p data-i18n-html="support.faq.q4.body">
             Open Apple Maps, Google Maps, or another supported maps app, select any place or dropped pin, tap the
             iOS <strong>Share</strong> button, and choose <strong>Anchor</strong> from the Share Sheet to save it directly
             as an anchor. You can also scan a friend's Anchor Distance Postcard QR code from inside Anchor to add their
@@ -114,9 +134,9 @@
         <article class="faq-item">
           <div class="faq-head">
             <span class="faq-num">05</span>
-            <h3>Arrival Radius &amp; Visit Postmarks</h3>
+            <h3 data-i18n="support.faq.q5.title">Arrival Radius &amp; Visit Postmarks</h3>
           </div>
-          <p>
+          <p data-i18n-html="support.faq.q5.body">
             When you travel within your configured <strong>Arrival Radius</strong> of a saved anchor, Anchor recognizes
             your arrival and lets you commemorate the moment with a <strong>Visit Postmark</strong> recorded alongside
             that place. You can adjust the Arrival Radius preset at any time in Anchor's Settings tab to fit city blocks,
@@ -127,9 +147,9 @@
         <article class="faq-item">
           <div class="faq-head">
             <span class="faq-num">06</span>
-            <h3>Privacy &amp; Offline Use</h3>
+            <h3 data-i18n="support.faq.q6.title">Privacy &amp; Offline Use</h3>
           </div>
-          <p>
+          <p data-i18n="support.faq.q6.body">
             Anchor works offline for saved places, compass bearings, straight-line distance, and searching its built-in
             global city index—with zero tracking, no ads, and no developer servers. Optional online features such as
             Apple MapKit place search, route previews, Apple WeatherKit destination atmosphere, and private iCloud Sync
@@ -139,9 +159,9 @@
       </div>
     </section>
 
-    <div class="related-links" aria-label="Related pages">
-      <a class="pill-link" href="../privacy/">Privacy Policy &rarr;</a>
-      <a class="pill-link" href="../terms/">Terms of Use &rarr;</a>
+    <div class="related-links" aria-label="Related pages" data-i18n-aria="common.relatedAria">
+      <a class="pill-link" href="../privacy/" data-i18n="support.related.privacy">Privacy Policy &rarr;</a>
+      <a class="pill-link" href="../terms/" data-i18n="support.related.terms">Terms of Use &rarr;</a>
     </div>
   </main>
 
@@ -149,13 +169,14 @@
     <div class="footer-inner">
       <span>© 2026 Anchor</span>
       <div class="footer-links">
-        <a href="../">Overview</a>
-        <a href="../privacy/">Privacy Policy</a>
-        <a href="../terms/">Terms of Use</a>
-        <a href="../support/">Support</a>
+        <a href="../" data-i18n="common.footer.overview">Overview</a>
+        <a href="../privacy/" data-i18n="common.footer.privacy">Privacy Policy</a>
+        <a href="../terms/" data-i18n="common.footer.terms">Terms of Use</a>
+        <a href="../support/" data-i18n="common.footer.support">Support</a>
         <a href="mailto:lin7946dev@outlook.com">lin7946dev@outlook.com</a>
       </div>
     </div>
   </footer>
+  <script src="../i18n.js"></script>
 </body>
 </html>
