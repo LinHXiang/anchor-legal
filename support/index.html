@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#0E0E11" media="(prefers-color-scheme: dark)">
   <link rel="stylesheet" href="../styles.css">
   <script>
-    (function(){try{var m=function(v){if(!v)return"";var s=String(v).trim().toLowerCase().replace(/_/g,"-");if(s==="zh-hant"||s.indexOf("zh-hant-")===0||s==="zh-tw"||s==="zh-hk"||s==="zh-mo"||s==="zh-cht")return"zh-Hant";if(s==="zh-hans"||s.indexOf("zh-hans-")===0||s==="zh-cn"||s==="zh-sg"||s==="zh-chs"||s==="zh")return"zh-Hans";if(s==="ja"||s.indexOf("ja-")===0)return"ja";if(s==="ko"||s.indexOf("ko-")===0)return"ko";if(s==="en"||s.indexOf("en-")===0)return"en";return"";};var p=new URLSearchParams(location.search).get("lang"),l=m(p);if(!l){try{l=m(localStorage.getItem("anchor_legal_lang"));}catch(e){}}if(!l){var nav=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];for(var i=0;i<nav.length;i++){l=m(nav[i]);if(l)break;}}l=l||"en";document.documentElement.lang=l;if(l!=="en"){document.documentElement.classList.add("i18n-pending");setTimeout(function(){document.documentElement.classList.remove("i18n-pending");},800);}}catch(e){}})();
+    (function(){try{var m=function(v){if(!v)return"";var s=String(v).split("@")[0].trim().toLowerCase().replace(/_/g,"-");if(!s)return"";var a=s.split("-"),k=a[0];if(k==="zh"){if(a.indexOf("hans")!==-1||a.indexOf("chs")!==-1)return"zh-Hans";if(a.indexOf("hant")!==-1||a.indexOf("cht")!==-1||a.indexOf("tw")!==-1||a.indexOf("hk")!==-1||a.indexOf("mo")!==-1)return"zh-Hant";return"zh-Hans";}if(k==="ja")return"ja";if(k==="ko")return"ko";if(k==="fr")return"fr";if(k==="de")return"de";if(k==="es")return"es";if(k==="it")return"it";if(k==="pt")return a.indexOf("br")!==-1?"pt-BR":"";if(k==="en")return"en";return"";};var p=new URLSearchParams(location.search).get("lang"),l=m(p);if(!l){try{l=m(localStorage.getItem("anchor_legal_lang"));}catch(e){}}if(!l){var nav=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];for(var i=0;i<nav.length;i++){l=m(nav[i]);if(l)break;}}l=l||"en";document.documentElement.lang=l;if(l!=="en"){document.documentElement.classList.add("i18n-pending");setTimeout(function(){document.documentElement.classList.remove("i18n-pending");},800);}}catch(e){}})();
   </script>
 </head>
 <body>
@@ -46,6 +46,11 @@
           <option value="zh-Hant">繁體中文</option>
           <option value="ja">日本語</option>
           <option value="ko">한국어</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="es">Español</option>
+          <option value="it">Italiano</option>
+          <option value="pt-BR">Português (Brasil)</option>
         </select>
         <svg class="lang-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
           <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />

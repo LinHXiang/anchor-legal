@@ -1,43 +1,68 @@
 /* Anchor · Heart's Compass — Legal & Support i18n
- * Zero-dependency vanilla JS, 5 languages: en, zh-Hans, zh-Hant, ja, ko
+ * Zero-dependency vanilla JS, 10 languages:
+ * en, zh-Hans, zh-Hant, ja, ko, fr, de, es, it, pt-BR
  */
 (function (root) {
   "use strict";
 
   var STORAGE_KEY = "anchor_legal_lang";
-  var SUPPORTED_LANGS = ["en", "zh-Hans", "zh-Hant", "ja", "ko"];
+  var SUPPORTED_LANGS = [
+    "en",
+    "zh-Hans",
+    "zh-Hant",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "it",
+    "pt-BR"
+  ];
 
   function normalizeLang(raw) {
     if (!raw) return null;
-    var s = String(raw).trim().toLowerCase().replace(/_/g, "-");
+    var s = String(raw).split("@")[0].trim().toLowerCase().replace(/_/g, "-");
     if (!s) return null;
-    if (
-      s === "zh-hant" ||
-      s.indexOf("zh-hant-") === 0 ||
-      s === "zh-tw" ||
-      s === "zh-hk" ||
-      s === "zh-mo" ||
-      s === "zh-cht"
-    ) {
-      return "zh-Hant";
-    }
-    if (
-      s === "zh-hans" ||
-      s.indexOf("zh-hans-") === 0 ||
-      s === "zh-cn" ||
-      s === "zh-sg" ||
-      s === "zh-chs" ||
-      s === "zh"
-    ) {
+    var parts = s.split("-");
+    var primary = parts[0];
+    if (primary === "zh") {
+      if (parts.indexOf("hans") !== -1 || parts.indexOf("chs") !== -1) {
+        return "zh-Hans";
+      }
+      if (parts.indexOf("hant") !== -1 || parts.indexOf("cht") !== -1) {
+        return "zh-Hant";
+      }
+      if (
+        parts.indexOf("tw") !== -1 ||
+        parts.indexOf("hk") !== -1 ||
+        parts.indexOf("mo") !== -1
+      ) {
+        return "zh-Hant";
+      }
       return "zh-Hans";
     }
-    if (s === "ja" || s.indexOf("ja-") === 0) {
+    if (primary === "ja") {
       return "ja";
     }
-    if (s === "ko" || s.indexOf("ko-") === 0) {
+    if (primary === "ko") {
       return "ko";
     }
-    if (s === "en" || s.indexOf("en-") === 0) {
+    if (primary === "fr") {
+      return "fr";
+    }
+    if (primary === "de") {
+      return "de";
+    }
+    if (primary === "es") {
+      return "es";
+    }
+    if (primary === "it") {
+      return "it";
+    }
+    if (primary === "pt") {
+      return parts.indexOf("br") !== -1 ? "pt-BR" : null;
+    }
+    if (primary === "en") {
       return "en";
     }
     return null;
@@ -1203,6 +1228,1126 @@
         "저장된 장소, 나침반 방위, 직선 거리 및 내장 글로벌 도시 색인 검색은 추적·광고·개발자 서버 없이 완전히 오프라인으로 작동합니다. Apple MapKit 장소 검색 및 경로 미리보기, Apple WeatherKit 목적지 날씨, 개인 iCloud 동기화 같은 선택적 온라인 기능은 사용자가 직접 사용하거나 활성화할 때만 Apple 서비스와 직접 통신합니다.",
       "support.related.privacy": "개인정보 처리방침 →",
       "support.related.terms": "이용약관 →"
+    },
+
+    fr: {
+      /* Common */
+      "common.brandName": "Anchor",
+      "common.brandHomeAria": "Accueil Anchor",
+      "common.navAria": "Navigation principale",
+      "common.langAria": "Langue",
+      "common.nav.privacy": "Confidentialité",
+      "common.nav.terms": "Conditions",
+      "common.nav.support": "Assistance",
+      "common.relatedAria": "Pages associées",
+      "common.footer.overview": "Aperçu",
+      "common.footer.privacy": "Politique de confidentialité",
+      "common.footer.terms": "Conditions d’utilisation",
+      "common.footer.support": "Assistance",
+
+      /* Home */
+      "home.meta.title": "Anchor · Boussole du cœur — Mentions légales et assistance",
+      "home.meta.description":
+        "Politique de confidentialité, conditions d’utilisation et centre d’assistance officiels d’Anchor · Boussole du cœur sur iOS.",
+      "home.hero.eyebrow": "App iOS · Mentions légales et assistance",
+      "home.hero.title": "Anchor · Boussole du cœur",
+      "home.hero.lead":
+        "Une boussole apaisée dédiée aux lieux et aux proches qui comptent pour vous — affichant cap, distance à vol d’oiseau, cachets de visite et météo lointaine en toute confidentialité sur votre iPhone et votre iPad.",
+      "home.cards.aria": "Documentation",
+      "home.cards.privacy.title": "Politique de confidentialité",
+      "home.cards.privacy.desc":
+        "Zéro pistage, aucun serveur développeur, calcul de position sur l’appareil et synchronisation iCloud privée facultative.",
+      "home.cards.privacy.cta": "Lire la politique",
+      "home.cards.terms.title": "Conditions d’utilisation",
+      "home.cards.terms.desc":
+        "Licence App Store, avertissement de sécurité et de repérage, responsabilité de partage et crédits.",
+      "home.cards.terms.cta": "Lire les conditions",
+      "home.cards.support.title": "Assistance et FAQ",
+      "home.cards.support.desc":
+        "Guides pour les widgets d’écran d’accueil et verrouillé, précision de la boussole, synchronisation iCloud, import de lieux et contact.",
+      "home.cards.support.cta": "Consulter l’aide",
+      "home.contact.aria": "Contact",
+      "home.contact.title": "Besoin d’aide avec Anchor ?",
+      "home.contact.desc":
+        "Vos questions, retours ou demandes relatives à la confidentialité sont toujours les bienvenus par e-mail.",
+
+      /* Privacy */
+      "privacy.meta.title": "Politique de confidentialité — Anchor · Boussole du cœur",
+      "privacy.meta.description":
+        "Politique de confidentialité d’Anchor · Boussole du cœur. Zéro pistage, aucun serveur développeur, calcul sur l’appareil et synchronisation iCloud privée facultative.",
+      "privacy.hero.eyebrow": "Légal · 01",
+      "privacy.hero.title": "Politique de confidentialité",
+      "privacy.hero.lead":
+        "Anchor est conçu dès l’origine pour que vos lieux, vos souvenirs et votre position n’appartiennent qu’à vous.",
+      "privacy.hero.metaProduct":
+        "<strong>Produit :</strong> Anchor · Boussole du cœur (iOS)",
+      "privacy.hero.metaDate":
+        "<strong>Date d’entrée en vigueur :</strong> 12 décembre 2026",
+      "privacy.summary.aria": "Résumé de confidentialité",
+      "privacy.summary.eyebrow": "En bref",
+      "privacy.summary.item1":
+        "<strong>Zéro pistage</strong> — Nous ne vous suivons jamais d’une app ou d’un site web à l’autre.",
+      "privacy.summary.item2":
+        "<strong>Sans publicité ni SDK d’analyse</strong> — Aucune régie publicitaire tierce ni télémétrie comportementale.",
+      "privacy.summary.item3":
+        "<strong>Aucun serveur développeur</strong> — Le développeur d’Anchor ne collecte, ne reçoit et ne stocke aucune de vos données.",
+      "privacy.summary.item4":
+        "<strong>Aucun compte requis</strong> — Utilisez Anchor immédiatement, sans inscription ni connexion.",
+      "privacy.s1.title": "1. Présentation et engagement de confidentialité",
+      "privacy.s1.p1":
+        "La présente Politique de confidentialité explique comment <strong>Anchor</strong> (« nous »), conçu par le développeur d’Anchor, traite les informations lorsque vous utilisez l’app iOS Anchor, ses widgets d’écran d’accueil et d’écran verrouillé, ainsi que son extension de partage.",
+      "privacy.s1.p2":
+        'En stricte conformité avec notre manifeste de confidentialité Apple (<span class="code-pill">PrivacyInfo.xcprivacy</span>), Anchor n’effectue aucun suivi inter-apps (<span class="code-pill">NSPrivacyTracking = false</span>) et ne collecte aucun type de données vers une infrastructure contrôlée par le développeur (<span class="code-pill">NSPrivacyCollectedDataTypes = []</span>).',
+      "privacy.s2.title": "2. Données de localisation",
+      "privacy.s2.p1":
+        "Lorsque vous accordez l’autorisation de localisation, Anchor lit la position de votre appareil exclusivement en local via Apple CoreLocation afin de calculer la distance à vol d’oiseau, le cap de la boussole, la détection d’arrivée et l’affichage des widgets.",
+      "privacy.s2.li1":
+        "Votre position en temps réel n’est <strong>jamais envoyée</strong> vers un serveur du développeur et n’est jamais vendue ni partagée avec des annonceurs.",
+      "privacy.s2.li2":
+        "Vous pouvez révoquer l’accès à la position à tout moment dans <strong>Réglages iOS &rarr; Confidentialité et sécurité &rarr; Service de localisation &rarr; Anchor</strong>.",
+      "privacy.s2.li3":
+        "La révocation de cette autorisation interrompt immédiatement tout accès à la localisation et efface les relevés de position en direct des widgets Anchor.",
+      "privacy.s3.title": "3. Ancres, notes et cachets de visite",
+      "privacy.s3.p1":
+        "Vos ancres enregistrées, noms de lieux, coordonnées, notes personnelles et cachets de visite sont stockés localement sur votre appareil.",
+      "privacy.s3.p2":
+        "Si vous activez la <strong>Synchronisation iCloud</strong>, vos données se synchronisent entre vos appareils Apple personnels exclusivement via votre <strong>base de données privée Apple iCloud (CloudKit Private Database)</strong>. Le développeur d’Anchor n’y a aucun accès et ne peut ni consulter, ni lire, ni récupérer les données stockées dans votre base iCloud privée.",
+      "privacy.s4.title": "4. Jour, nuit et météo à distance (facultatif)",
+      "privacy.s4.p1":
+        "Anchor propose une option permettant d’afficher l’ambiance lumineuse et la météo actuelle de vos destinations enregistrées. Lorsqu’elle est activée, Anchor transmet <strong>uniquement les coordonnées géographiques de votre ancre de destination</strong> — jamais votre propre position en direct — directement à <strong>Apple WeatherKit</strong>, puis met la réponse en cache sur votre appareil.",
+      "privacy.s4.p2":
+        "Vous pouvez désactiver « Jour, nuit et météo » à tout moment dans les Réglages intégrés d’Anchor.",
+      "privacy.s5.title": "5. Cartes, recherche et itinéraires",
+      "privacy.s5.p1":
+        "Pour vous permettre de trouver des lieux rapidement et en toute confidentialité, Anchor associe un index mondial de villes hors ligne intégré (issu de GeoNames sous licence CC BY 4.0) à <strong>Apple MapKit</strong> pour la recherche en ligne, l’affichage des cartes et l’estimation d’itinéraires.",
+      "privacy.s5.p2":
+        "Toute requête en ligne de recherche, de fond de carte ou d’itinéraire effectuée via Apple MapKit est traitée directement par Apple conformément à l’Engagement de confidentialité d’Apple.",
+      "privacy.s6.title": "6. Cartes postales, appareil photo, photothèque et extension de partage",
+      "privacy.s6.li1":
+        "<strong>Cartes postales de distance :</strong> Les images de cartes postales sont générées localement sur votre appareil uniquement lorsque vous choisissez d’en créer ou d’en partager une. Le code QR est désactivé par défaut, et des options dédiées permettent de masquer votre point de départ et votre note personnelle avant l’export.",
+      "privacy.s6.li2":
+        "<strong>Extension de partage :</strong> Les liens ou lieux externes ne sont importés que lorsque vous sélectionnez explicitement Anchor dans la feuille de partage iOS.",
+      "privacy.s6.li3":
+        "<strong>Appareil photo (facultatif) :</strong> Demandé uniquement si vous choisissez de scanner le code QR d’une carte postale Anchor partagée. Les images de la caméra sont analysées exclusivement sur l’appareil et ne sont jamais enregistrées ni transmises.",
+      "privacy.s6.li4":
+        "<strong>Ajout à la photothèque uniquement (facultatif) :</strong> Demandé uniquement lorsque vous enregistrez une carte postale générée dans l’app Photos. Anchor ne lit jamais vos photos existantes.",
+      "privacy.s7.title": "7. Stockage partagé sur l’appareil (UserDefaults et App Group)",
+      "privacy.s7.p1":
+        'Conformément à notre manifeste de confidentialité Apple (<span class="code-pill">NSPrivacyAccessedAPICategoryUserDefaults</span>, motifs <span class="code-pill">CA92.1</span> et <span class="code-pill">1C8F.1</span>), Anchor utilise exclusivement UserDefaults en local et un conteneur Apple App Group pour conserver vos préférences (unités de distance, apparence, rayon d’arrivée) ainsi que des instantanés d’affichage légers partagés entre l’app principale Anchor, ses widgets d’écran d’accueil et verrouillé, et son extension de partage. Ces données ne quittent jamais votre appareil.',
+      "privacy.s8.title": "8. Suppression des données et contrôle utilisateur",
+      "privacy.s8.p1":
+        "Vous conservez un contrôle total sur l’ensemble des données créées dans Anchor :",
+      "privacy.s8.li1":
+        "Supprimez à tout moment une ancre, une note ou un cachet de visite directement dans l’app.",
+      "privacy.s8.li2":
+        "Effacez toutes les données locales en désinstallant Anchor de votre appareil.",
+      "privacy.s8.li3":
+        "Désactivez la synchronisation iCloud dans les Réglages d’Anchor ou supprimez les données iCloud d’Anchor dans <strong>Réglages iOS &rarr; Compte Apple &rarr; iCloud</strong>.",
+      "privacy.s9.title": "9. Confidentialité des mineurs",
+      "privacy.s9.p1":
+        "Anchor ne collectant aucune donnée personnelle auprès de ses utilisateurs, nous ne collectons sciemment aucune donnée personnelle concernant des enfants de moins de 13 ans (ou n’ayant pas atteint l’âge du consentement numérique applicable dans votre juridiction).",
+      "privacy.s10.title": "10. Modifications de la présente politique",
+      "privacy.s10.p1":
+        "Nous pouvons mettre à jour la présente Politique de confidentialité ponctuellement pour refléter les évolutions de l’app ou les exigences légales. Toute modification sera publiée sur cette page avec une date d’entrée en vigueur actualisée.",
+      "privacy.s11.title": "11. Contact",
+      "privacy.s11.p1":
+        'Pour toute question concernant cette Politique de confidentialité ou le traitement des informations dans Anchor, veuillez nous écrire à <a class="inline-link" href="mailto:lin7946dev@outlook.com">lin7946dev@outlook.com</a>.',
+      "privacy.related.terms": "Conditions d’utilisation →",
+      "privacy.related.support": "Assistance et FAQ →",
+
+      /* Terms */
+      "terms.meta.title": "Conditions d’utilisation — Anchor · Boussole du cœur",
+      "terms.meta.description":
+        "Conditions d’utilisation, avertissement de sécurité spatiale et crédits tiers pour Anchor · Boussole du cœur.",
+      "terms.hero.eyebrow": "Légal · 02",
+      "terms.hero.title": "Conditions d’utilisation",
+      "terms.hero.lead":
+        "Veuillez lire attentivement les présentes conditions ainsi que l’avertissement de sécurité avant d’utiliser Anchor · Boussole du cœur.",
+      "terms.hero.metaProduct":
+        "<strong>Produit :</strong> Anchor · Boussole du cœur (iOS)",
+      "terms.hero.metaDate":
+        "<strong>Date d’entrée en vigueur :</strong> 12 décembre 2026",
+      "terms.disclaimer.aria": "Avertissement important de repérage et de sécurité",
+      "terms.disclaimer.label": "Avertissement important · Repérage et sécurité",
+      "terms.disclaimer.title":
+        "Usage personnel et indicatif uniquement — Ne pas utiliser pour une navigation critique",
+      "terms.disclaimer.p1":
+        "Les caps de boussole, distances à vol d’oiseau ou estimées, alertes d’arrivée, cachets de visite et informations météo à destination fournis par Anchor sont destinés exclusivement au souvenir personnel, à l’évocation émotionnelle et à une consultation indicative.",
+      "terms.disclaimer.p2":
+        "<strong>N’utilisez pas Anchor pour le guidage routier, cycliste ou piéton lié à la sécurité, l’aviation, la navigation maritime, la survie en milieu isolé, la topographie ou les secours d’urgence.</strong> Les interférences magnétiques, structures métalliques, coques ou accessoires aimantés, l’atténuation du signal en intérieur, l’étalonnage des capteurs et la dérive GPS peuvent altérer sensiblement la précision du cap et de la distance. Restez toujours attentif à votre environnement réel et respectez la signalisation officielle ainsi que la réglementation locale.",
+      "terms.s1.title": "1. Licence et CLUF standard d’Apple",
+      "terms.s1.p1":
+        '<strong>Anchor · Boussole du cœur</strong> est une application iOS payante concédée sous licence, et non vendue, par le développeur d’Anchor via l’App Store d’Apple. En téléchargeant ou en utilisant Anchor, vous acceptez les présentes Conditions d’utilisation ainsi que le <a class="inline-link" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener noreferrer">Contrat de licence utilisateur final d’application sous licence (CLUF standard)</a> d’Apple.',
+      "terms.s1.p2":
+        "Les achats, la facturation, l’éligibilité au Partage familial et les demandes de remboursement sont gérés exclusivement par Apple conformément aux Conditions générales des services multimédias Apple. En cas de divergence entre les présentes Conditions et le CLUF standard d’Apple concernant la licence App Store ou le rôle de distributeur d’Apple, le CLUF standard d’Apple prévaut.",
+      "terms.s2.title": "2. Contenu utilisateur et responsabilité de partage",
+      "terms.s2.p1":
+        "Vous conservez l’entière propriété de l’ensemble des ancres, coordonnées, notes personnelles, cachets de visite et cartes postales de distance que vous créez dans Anchor.",
+      "terms.s2.p2":
+        "Lorsque vous choisissez d’exporter ou de partager une carte postale de distance ou un lien de lieu, il vous appartient de vérifier les informations incluses (coordonnées, direction de départ, notes personnelles ou code QR facultatif) et de respecter votre vie privée, votre sécurité et le consentement d’autrui.",
+      "terms.s3.title": "3. Services tiers et crédits open source",
+      "terms.s3.p1":
+        "Anchor intègre certains services système Apple et des ressources sous licence ouverte. La disponibilité et l’exactitude des services Apple connectés dépendent de la connexion réseau de votre appareil et de l’état des services d’Apple.",
+      "terms.s3.attr1.title": "Apple MapKit",
+      "terms.s3.attr1.desc":
+        "Cartographie, recherche de lieux en ligne et estimations d’itinéraires fournies par Apple Inc.",
+      "terms.s3.attr2.title": "Apple WeatherKit",
+      "terms.s3.attr2.desc":
+        "Données météorologiques facultatives à destination fournies par Apple Inc.",
+      "terms.s3.attr3.title": "Apple iCloud (CloudKit)",
+      "terms.s3.attr3.desc":
+        "Synchronisation multi-appareils facultative stockée dans votre base de données privée Apple iCloud.",
+      "terms.s3.attr4.title": "GeoNames (CC BY 4.0)",
+      "terms.s3.attr4.desc":
+        "Index mondial de villes hors ligne intégré dérivé des données géographiques GeoNames, sous licence Creative Commons Attribution 4.0 International.",
+      "terms.s3.attr5.title": "Police Outfit (SIL OFL 1.1)",
+      "terms.s3.attr5.desc":
+        "La typographie d’Anchor inclut la police Outfit, distribuée sous licence SIL Open Font License version 1.1.",
+      "terms.s4.title": "4. Exclusion de garanties",
+      "terms.s4.p1":
+        "Dans toute la mesure permise par le droit applicable, Anchor est fourni <strong>« EN L’ÉTAT »</strong> et <strong>« SELON DISPONIBILITÉ »</strong>, sans garantie d’aucune sorte, expresse, implicite ou légale, y compris toute garantie implicite de qualité marchande, d’adéquation à un usage particulier, d’exactitude ou d’absence de contrefaçon. Nous ne garantissons pas que les relevés de boussole, distances, données météo ou la synchronisation iCloud seront ininterrompus ou exempts d’erreurs.",
+      "terms.s5.title": "5. Limitation de responsabilité",
+      "terms.s5.p1":
+        "Dans toute la mesure permise par le droit applicable, le développeur d’Anchor ne saurait être tenu responsable de tout dommage indirect, accessoire, spécial, consécutif ou punitif, ni de tout préjudice corporel, dommage matériel ou perte de données résultant de l’utilisation ou de l’impossibilité d’utiliser Anchor, notamment de toute confiance accordée aux indications de direction, estimations de distance, notifications d’arrivée ou données météo à distance.",
+      "terms.s6.title": "6. Modification des conditions",
+      "terms.s6.p1":
+        "Nous pouvons actualiser ponctuellement les présentes Conditions d’utilisation. Les conditions révisées prennent effet dès leur publication sur cette page avec une nouvelle date d’entrée en vigueur. La poursuite de l’utilisation d’Anchor vaut acceptation des conditions mises à jour.",
+      "terms.s7.title": "7. Contact",
+      "terms.s7.p1":
+        'Pour toute question relative aux présentes Conditions d’utilisation, à la licence ou aux crédits, veuillez contacter <a class="inline-link" href="mailto:lin7946dev@outlook.com">lin7946dev@outlook.com</a>.',
+      "terms.related.privacy": "Politique de confidentialité →",
+      "terms.related.support": "Assistance et FAQ →",
+
+      /* Support */
+      "support.meta.title": "Assistance et FAQ — Anchor · Boussole du cœur",
+      "support.meta.description":
+        "Assistance et foire aux questions pour Anchor · Boussole du cœur sur iOS.",
+      "support.hero.eyebrow": "Assistance · 03",
+      "support.hero.title": "Assistance et FAQ",
+      "support.hero.lead":
+        "Réponses aux questions fréquentes sur Anchor · Boussole du cœur et assistance directe par e-mail.",
+      "support.contact.aria": "Contacter l’assistance",
+      "support.contact.title": "Assistance directe",
+      "support.contact.desc":
+        "Indiquez votre version d’iOS, le modèle de votre appareil et une brève description du problème afin que nous puissions vous aider rapidement.",
+      "support.faq.aria": "Foire aux questions",
+      "support.faq.eyebrow": "Questions fréquentes",
+      "support.faq.q1.title": "Ajouter des widgets sur l’écran d’accueil et l’écran verrouillé",
+      "support.faq.q1.body":
+        "Sur l’écran d’accueil, maintenez le doigt sur une zone vide, touchez <strong>Modifier &rarr; Ajouter un widget</strong> (ou le bouton <strong>+</strong>), recherchez <strong>Anchor</strong> et choisissez la taille souhaitée. Sur l’écran verrouillé, maintenez la pression sur l’écran, touchez <strong>Personnaliser</strong>, sélectionnez la zone de widgets et ajoutez Anchor. Maintenez le doigt sur un widget placé puis touchez <strong>Modifier le widget</strong> pour épingler une ancre précise ou suivre la cible active de la boussole.",
+      "support.faq.q2.title": "Précision de la position et de la boussole",
+      "support.faq.q2.body":
+        "Anchor utilise l’autorisation de position <strong>Lorsque l’app est active</strong> et le magnétomètre intégré de l’iPhone pour calculer cap et distance sur l’appareil. Si l’aiguille semble décalée ou instable, éloignez-vous des supports magnétiques, accessoires MagSafe ou structures métalliques, vérifiez que <strong>Étalonnage de la boussole</strong> est activé dans <strong>Réglages iOS &rarr; Confidentialité et sécurité &rarr; Service de localisation &rarr; Services système</strong>, puis inclinez doucement l’appareil en formant un huit à l’extérieur.",
+      "support.faq.q3.title": "Synchronisation iCloud entre iPhone et iPad",
+      "support.faq.q3.body":
+        "Activez <strong>Synchronisation iCloud</strong> dans l’onglet Réglages d’Anchor sur des appareils connectés au même compte Apple avec iCloud Drive activé. Vos ancres, notes personnelles et cachets de visite se synchronisent automatiquement via votre base privée Apple iCloud. Si un changement n’apparaît pas immédiatement, vérifiez que les deux appareils sont connectés à Internet et que le mode Faibles données est désactivé.",
+      "support.faq.q4.title": "Importer des lieux depuis des apps de cartes",
+      "support.faq.q4.body":
+        "Ouvrez Plans d’Apple, Google Maps ou une autre app de cartographie compatible, sélectionnez un lieu ou un repère, touchez le bouton <strong>Partager</strong> d’iOS puis choisissez <strong>Anchor</strong> dans la feuille de partage pour l’enregistrer directement. Vous pouvez également scanner le code QR d’une carte postale de distance Anchor partagée par un proche depuis l’app pour ajouter son lieu en un geste.",
+      "support.faq.q5.title": "Rayon d’arrivée et cachets de visite",
+      "support.faq.q5.body":
+        "Lorsque vous entrez dans le <strong>Rayon d’arrivée</strong> défini autour d’une ancre enregistrée, Anchor détecte votre arrivée et vous permet d’immortaliser l’instant avec un <strong>cachet de visite</strong> associé à ce lieu. Vous pouvez ajuster ce rayon à tout moment dans les Réglages d’Anchor selon qu’il s’agit d’une adresse précise, d’un quartier ou d’un grand site.",
+      "support.faq.q6.title": "Confidentialité et utilisation hors ligne",
+      "support.faq.q6.body":
+        "Anchor fonctionne hors ligne pour vos lieux enregistrés, le cap de la boussole, la distance à vol d’oiseau et la recherche dans son index mondial de villes intégré — sans pistage, sans publicité et sans serveur développeur. Les fonctions connectées facultatives (recherche et itinéraires Apple MapKit, météo à destination Apple WeatherKit et synchronisation privée iCloud) communiquent directement avec les services Apple uniquement lorsque vous les utilisez ou les activez.",
+      "support.related.privacy": "Politique de confidentialité →",
+      "support.related.terms": "Conditions d’utilisation →"
+    },
+
+    de: {
+      /* Common */
+      "common.brandName": "Anchor",
+      "common.brandHomeAria": "Anchor Startseite",
+      "common.navAria": "Hauptnavigation",
+      "common.langAria": "Sprache",
+      "common.nav.privacy": "Datenschutz",
+      "common.nav.terms": "Bedingungen",
+      "common.nav.support": "Support",
+      "common.relatedAria": "Verwandte Seiten",
+      "common.footer.overview": "Übersicht",
+      "common.footer.privacy": "Datenschutzerklärung",
+      "common.footer.terms": "Nutzungsbedingungen",
+      "common.footer.support": "Support",
+
+      /* Home */
+      "home.meta.title": "Anchor · Herzenskompass — Rechtliches & Support",
+      "home.meta.description":
+        "Offizielle Datenschutzerklärung, Nutzungsbedingungen und Support-Center für Anchor · Herzenskompass für iOS.",
+      "home.hero.eyebrow": "iOS-App · Rechtliches & Support",
+      "home.hero.title": "Anchor · Herzenskompass",
+      "home.hero.lead":
+        "Ein stiller Kompass für Orte und Menschen, die Ihnen am Herzen liegen – mit Richtung, Luftlinie, Besuchsstempeln und Ferne-Momenten ganz privat auf Ihrem iPhone und iPad.",
+      "home.cards.aria": "Dokumentation",
+      "home.cards.privacy.title": "Datenschutzerklärung",
+      "home.cards.privacy.desc":
+        "Kein Tracking, keine Entwickler-Server, Standortberechnung auf dem Gerät und optionale private iCloud-Synchronisierung.",
+      "home.cards.privacy.cta": "Erklärung lesen",
+      "home.cards.terms.title": "Nutzungsbedingungen",
+      "home.cards.terms.desc":
+        "App-Store-Lizenzbedingungen, Sicherheits- und Orientierungshinweis, Verantwortung beim Teilen sowie Quellenangaben.",
+      "home.cards.terms.cta": "Bedingungen lesen",
+      "home.cards.support.title": "Support & FAQ",
+      "home.cards.support.desc":
+        "Anleitungen für Home- und Sperrbildschirm-Widgets, Kompassgenauigkeit, iCloud-Sync, Orte importieren und Kontakt.",
+      "home.cards.support.cta": "Zum Support",
+      "home.contact.aria": "Kontakt",
+      "home.contact.title": "Brauchen Sie Hilfe mit Anchor?",
+      "home.contact.desc":
+        "Fragen, Feedback oder Datenschutzanfragen sind jederzeit per E-Mail willkommen.",
+
+      /* Privacy */
+      "privacy.meta.title": "Datenschutzerklärung — Anchor · Herzenskompass",
+      "privacy.meta.description":
+        "Datenschutzerklärung für Anchor · Herzenskompass. Kein Tracking, keine Entwickler-Server, Berechnung auf dem Gerät und optionale private iCloud-Synchronisierung.",
+      "privacy.hero.eyebrow": "Rechtliches · 01",
+      "privacy.hero.title": "Datenschutzerklärung",
+      "privacy.hero.lead":
+        "Anchor wurde von Grund auf so entwickelt, dass Ihre Orte, Erinnerungen und Ihr Standort ausschließlich Ihnen gehören.",
+      "privacy.hero.metaProduct":
+        "<strong>Produkt:</strong> Anchor · Herzenskompass (iOS)",
+      "privacy.hero.metaDate":
+        "<strong>Stand:</strong> 12. Dezember 2026",
+      "privacy.summary.aria": "Datenschutz-Zusammenfassung",
+      "privacy.summary.eyebrow": "Auf einen Blick",
+      "privacy.summary.item1":
+        "<strong>Kein Tracking</strong> — Wir verfolgen Sie niemals über Apps oder Websites hinweg.",
+      "privacy.summary.item2":
+        "<strong>Keine Werbung &amp; keine Analyse-SDKs</strong> — Keinerlei Drittanbieter-Werbung oder Verhaltenstelemetrie.",
+      "privacy.summary.item3":
+        "<strong>Keine Entwickler-Server</strong> — Der Entwickler von Anchor erhebt, empfängt oder speichert keinerlei Daten von Ihnen.",
+      "privacy.summary.item4":
+        "<strong>Kein Konto erforderlich</strong> — Nutzen Sie Anchor sofort ohne Registrierung oder Anmeldung.",
+      "privacy.s1.title": "1. Überblick & Datenschutzversprechen",
+      "privacy.s1.p1":
+        "Diese Datenschutzerklärung erläutert, wie <strong>Anchor</strong> („wir“, „uns“), bereitgestellt vom Entwickler von Anchor, mit Informationen umgeht, wenn Sie die iOS-App Anchor, ihre Home- und Sperrbildschirm-Widgets sowie die Teilen-Erweiterung nutzen.",
+      "privacy.s1.p2":
+        'In strikter Übereinstimmung mit unserem Apple-Datenschutzmanifest (<span class="code-pill">PrivacyInfo.xcprivacy</span>) führt Anchor kein App-übergreifendes Tracking durch (<span class="code-pill">NSPrivacyTracking = false</span>) und erhebt keinerlei Datentypen auf einer vom Entwickler kontrollierten Infrastruktur (<span class="code-pill">NSPrivacyCollectedDataTypes = []</span>).',
+      "privacy.s2.title": "2. Standortdaten",
+      "privacy.s2.p1":
+        "Wenn Sie die Standortberechtigung erteilen, liest Anchor den Standort Ihres Geräts ausschließlich lokal über Apple CoreLocation aus, um Luftliniendistanz, Kompasspeilung, Ankunftserkennung und Widget-Anzeigen zu berechnen.",
+      "privacy.s2.li1":
+        "Ihr Live-Standort wird <strong>niemals auf Entwickler-Server hochgeladen</strong> und niemals verkauft oder mit Werbetreibenden geteilt.",
+      "privacy.s2.li2":
+        "Sie können die Standortberechtigung jederzeit unter <strong>iOS-Einstellungen &rarr; Datenschutz &amp; Sicherheit &rarr; Ortungsdienste &rarr; Anchor</strong> widerrufen.",
+      "privacy.s2.li3":
+        "Beim Widerruf der Berechtigung wird der Standortzugriff sofort beendet und Live-Standortanzeigen werden aus den Anchor-Widgets entfernt.",
+      "privacy.s3.title": "3. Anker, Notizen & Besuchsstempel",
+      "privacy.s3.p1":
+        "Ihre gespeicherten Anker, Ortsnamen, Koordinaten, persönlichen Notizen und Besuchsstempel werden lokal auf Ihrem Gerät gespeichert.",
+      "privacy.s3.p2":
+        "Wenn Sie <strong>iCloud-Sync</strong> aktivieren, werden Ihre Daten ausschließlich über Ihre persönliche <strong>private Apple-iCloud-Datenbank (CloudKit Private Database)</strong> zwischen Ihren Apple-Geräten synchronisiert. Der Entwickler von Anchor hat keinen Zugriff darauf und kann Daten in Ihrer privaten iCloud-Datenbank weder einsehen noch lesen oder wiederherstellen.",
+      "privacy.s4.title": "4. Tageslicht & Wetter am Zielort (optional)",
+      "privacy.s4.p1":
+        "Anchor bietet eine optionale Funktion zur Anzeige von Tageslicht und Wetter für Ihre gespeicherten Zielorte. Wenn diese Funktion aktiviert ist, übermittelt Anchor <strong>ausschließlich die geografischen Koordinaten Ihres gespeicherten Ziel-Ankers</strong> – niemals Ihren eigenen Live-Standort – direkt an <strong>Apple WeatherKit</strong> und speichert die Antwort lokal auf Ihrem Gerät zwischen.",
+      "privacy.s4.p2":
+        "Sie können „Tageslicht & Wetter“ jederzeit in den Einstellungen innerhalb von Anchor deaktivieren.",
+      "privacy.s5.title": "5. Karten, Suche & Routen",
+      "privacy.s5.p1":
+        "Damit Sie Orte schnell und datenschutzfreundlich finden, kombiniert Anchor einen integrierten globalen Offline-Städteindex (basierend auf GeoNames unter CC BY 4.0) mit <strong>Apple MapKit</strong> für Online-Ortssuche, Kartendarstellung und Routenschätzungen.",
+      "privacy.s5.p2":
+        "Jede Online-Such-, Kartenkachel- oder Routenanfrage über Apple MapKit wird direkt von Apple gemäß der Apple-Datenschutzrichtlinie verarbeitet.",
+      "privacy.s6.title": "6. Entfernungs-Postkarten, Kamera, Fotos & Teilen-Erweiterung",
+      "privacy.s6.li1":
+        "<strong>Entfernungs-Postkarten:</strong> Postkartenbilder werden nur dann lokal auf Ihrem Gerät erzeugt, wenn Sie ausdrücklich eine Postkarte erstellen oder teilen. QR-Codes sind standardmäßig deaktiviert, und über eigene Schalter können Sie Ausgangsrichtung und persönliche Notizen vor dem Export ausblenden.",
+      "privacy.s6.li2":
+        "<strong>Teilen-Erweiterung:</strong> Externe Links oder Orte werden nur importiert, wenn Sie Anchor aktiv im iOS-Teilen-Menü auswählen.",
+      "privacy.s6.li3":
+        "<strong>Kamera (optional):</strong> Wird nur angefragt, wenn Sie einen QR-Code auf einer geteilten Anchor-Postkarte scannen möchten. Kamerabilder werden ausschließlich auf dem Gerät verarbeitet und niemals gespeichert oder übertragen.",
+      "privacy.s6.li4":
+        "<strong>Fotomediathek – Nur Hinzufügen (optional):</strong> Wird nur angefragt, wenn Sie eine erstellte Postkarte in Ihrer Fotos-Mediathek sichern möchten. Anchor liest Ihre vorhandenen Fotos nicht aus.",
+      "privacy.s7.title": "7. Gemeinsamer Gerätespeicher (UserDefaults & App Group)",
+      "privacy.s7.p1":
+        'Gemäß unserem Apple-Datenschutzmanifest (<span class="code-pill">NSPrivacyAccessedAPICategoryUserDefaults</span>, Gründe <span class="code-pill">CA92.1</span> und <span class="code-pill">1C8F.1</span>) verwendet Anchor lokale UserDefaults sowie einen Apple-App-Group-Container ausschließlich, um Ihre Einstellungen (wie Entfernungseinheit, Erscheinungsbild und Ankunftsradius) sowie kompakte Anzeige-Snapshots zwischen Haupt-App, Home-/Sperrbildschirm-Widgets und Teilen-Erweiterung zu speichern. Dieser Speicher verlässt niemals Ihr Gerät.',
+      "privacy.s8.title": "8. Datenlöschung & Ihre Kontrolle",
+      "privacy.s8.p1":
+        "Sie behalten jederzeit die volle Kontrolle über alle in Anchor erstellten Daten:",
+      "privacy.s8.li1":
+        "Löschen Sie einzelne Anker, Notizen oder Besuchsstempel jederzeit direkt in der App.",
+      "privacy.s8.li2":
+        "Entfernen Sie sämtliche lokalen App-Daten durch Deinstallieren von Anchor von Ihrem Gerät.",
+      "privacy.s8.li3":
+        "Deaktivieren Sie iCloud-Sync in den Anchor-Einstellungen oder löschen Sie die iCloud-Daten von Anchor unter <strong>iOS-Einstellungen &rarr; Apple Account &rarr; iCloud</strong>.",
+      "privacy.s9.title": "9. Datenschutz für Kinder",
+      "privacy.s9.p1":
+        "Da Anchor keinerlei personenbezogene Daten von Nutzern erhebt, sammeln wir auch wissentlich keine personenbezogenen Daten von Kindern unter 13 Jahren (bzw. unterhalb des in Ihrer Rechtsordnung geltenden Mindestalters für die digitale Einwilligung).",
+      "privacy.s10.title": "10. Änderungen dieser Datenschutzerklärung",
+      "privacy.s10.p1":
+        "Wir können diese Datenschutzerklärung gelegentlich aktualisieren, um App-Neuerungen oder gesetzliche Anforderungen abzubilden. Änderungen werden mit aktualisiertem Datum auf dieser Seite veröffentlicht.",
+      "privacy.s11.title": "11. Kontakt",
+      "privacy.s11.p1":
+        'Bei Fragen zu dieser Datenschutzerklärung oder zur Datenverarbeitung in Anchor erreichen Sie uns unter <a class="inline-link" href="mailto:lin7946dev@outlook.com">lin7946dev@outlook.com</a>.',
+      "privacy.related.terms": "Nutzungsbedingungen →",
+      "privacy.related.support": "Support & FAQ →",
+
+      /* Terms */
+      "terms.meta.title": "Nutzungsbedingungen — Anchor · Herzenskompass",
+      "terms.meta.description":
+        "Nutzungsbedingungen, Sicherheitshinweis zur Orientierung und Drittanbieter-Quellenangaben für Anchor · Herzenskompass.",
+      "terms.hero.eyebrow": "Rechtliches · 02",
+      "terms.hero.title": "Nutzungsbedingungen",
+      "terms.hero.lead":
+        "Bitte lesen Sie diese Nutzungsbedingungen und den Sicherheitshinweis zur Orientierung sorgfältig durch, bevor Sie Anchor · Herzenskompass verwenden.",
+      "terms.hero.metaProduct":
+        "<strong>Produkt:</strong> Anchor · Herzenskompass (iOS)",
+      "terms.hero.metaDate":
+        "<strong>Stand:</strong> 12. Dezember 2026",
+      "terms.disclaimer.aria": "Wichtiger Orientierungs- und Sicherheitshinweis",
+      "terms.disclaimer.label": "Wichtiger Orientierungs- & Sicherheitshinweis",
+      "terms.disclaimer.title":
+        "Nur zur persönlichen Erinnerung & Orientierung — Nicht für sicherheitskritische Navigation",
+      "terms.disclaimer.p1":
+        "Kompasspeilungen, Luftlinien- und geschätzte Entfernungen, Ankunftsbenachrichtigungen, Besuchsstempel sowie Wetterdaten am Zielort dienen in Anchor ausschließlich der persönlichen Erinnerung, emotionalen Verbundenheit und unverbindlichen Orientierung.",
+      "terms.disclaimer.p2":
+        "<strong>Verwenden Sie Anchor nicht für sicherheitsrelevante Straßen-, Rad- oder Fußgängernavigation, Luftfahrt, See- oder Schifffahrt, Wildnis-Navigation, Vermessung oder Rettungseinsätze.</strong> Magnetische Störfelder, Metallkonstruktionen, magnetische Hüllen oder Zubehörteile, Signaldämpfung in Innenräumen, Kalibrierungszustand der Sensoren sowie GPS-Abweichungen können Richtungs- und Entfernungsangaben erheblich beeinflussen. Achten Sie stets auf Ihre reale Umgebung und befolgen Sie offizielle Beschilderungen sowie geltende Gesetze.",
+      "terms.s1.title": "1. Lizenz & Standard-EULA von Apple",
+      "terms.s1.p1":
+        '<strong>Anchor · Herzenskompass</strong> ist eine kostenpflichtige iOS-App, die Ihnen vom Entwickler von Anchor über den Apple App Store lizenziert und nicht verkauft wird. Mit dem Herunterladen oder der Nutzung von Anchor stimmen Sie diesen Nutzungsbedingungen ergänzend zum <a class="inline-link" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener noreferrer">Endbenutzer-Lizenzvertrag für lizenzierte Apps (Standard-EULA)</a> von Apple zu.',
+      "terms.s1.p2":
+        "Käufe, Abrechnung, Berechtigung zur Familienfreigabe und Rückerstattungsanfragen werden ausschließlich von Apple gemäß den Bedingungen der Apple-Mediendienste abgewickelt. Bei Widersprüchen zwischen diesen Bedingungen und Apples Standard-EULA hinsichtlich der App-Store-Lizenzierung oder Apples Rolle als Vertriebspartner gilt vorrangig Apples Standard-EULA.",
+      "terms.s2.title": "2. Nutzerinhalte & Verantwortung beim Teilen",
+      "terms.s2.p1":
+        "Sie behalten sämtliche Rechte an allen Ankern, Koordinaten, persönlichen Notizen, Besuchsstempeln und Entfernungs-Postkarten, die Sie in Anchor erstellen.",
+      "terms.s2.p2":
+        "Wenn Sie eine Entfernungs-Postkarte oder einen Ortslink exportieren oder teilen, sind Sie allein dafür verantwortlich, die enthaltenen Angaben (wie Koordinaten, Ausgangsrichtung, persönliche Notizen oder optionale QR-Codes) zu prüfen und die Privatsphäre, Einwilligung und Sicherheit von sich selbst und anderen zu achten.",
+      "terms.s3.title": "3. Drittanbieter-Dienste & Open-Source-Hinweise",
+      "terms.s3.p1":
+        "Anchor bindet ausgewählte Apple-Systemdienste und offen lizenzierte Ressourcen ein. Verfügbarkeit und Genauigkeit netzwerkbasierter Apple-Dienste hängen von Ihrer Internetverbindung und dem Dienststatus von Apple ab.",
+      "terms.s3.attr1.title": "Apple MapKit",
+      "terms.s3.attr1.desc":
+        "Karten, Online-Ortssuche und Routenschätzungen bereitgestellt von Apple Inc.",
+      "terms.s3.attr2.title": "Apple WeatherKit",
+      "terms.s3.attr2.desc":
+        "Optionale Wetterdaten am Zielort bereitgestellt von Apple Inc.",
+      "terms.s3.attr3.title": "Apple iCloud (CloudKit)",
+      "terms.s3.attr3.desc":
+        "Optionale geräteübergreifende Synchronisierung in Ihrer persönlichen privaten Apple-iCloud-Datenbank.",
+      "terms.s3.attr4.title": "GeoNames (CC BY 4.0)",
+      "terms.s3.attr4.desc":
+        "Integrierter globaler Offline-Städteindex auf Basis geografischer Daten von GeoNames unter der Lizenz Creative Commons Namensnennung 4.0 International.",
+      "terms.s3.attr5.title": "Schriftart Outfit (SIL OFL 1.1)",
+      "terms.s3.attr5.desc":
+        "Die Typografie in Anchor nutzt Teile der Schriftart Outfit, lizenziert unter der SIL Open Font License, Version 1.1.",
+      "terms.s4.title": "4. Gewährleistungsausschluss",
+      "terms.s4.p1":
+        "Soweit gesetzlich zulässig, wird Anchor <strong>„WIE BESEHEN“</strong> und <strong>„WIE VERFÜGBAR“</strong> ohne jegliche ausdrückliche, stillschweigende oder gesetzliche Gewährleistung bereitgestellt, einschließlich stillschweigender Gewährleistungen der Marktgängigkeit, Eignung für einen bestimmten Zweck, Genauigkeit oder Nichtverletzung von Rechten. Wir übernehmen keine Gewähr dafür, dass Kompassanzeigen, Entfernungen, Wetterdaten oder die iCloud-Synchronisierung jederzeit unterbrechungs- oder fehlerfrei funktionieren.",
+      "terms.s5.title": "5. Haftungsbeschränkung",
+      "terms.s5.p1":
+        "Soweit nach geltendem Recht zulässig, haftet der Entwickler von Anchor nicht für indirekte, zufällige, besondere oder Folgeschäden sowie nicht für Personenschäden, Sachschäden oder Datenverluste, die aus der Nutzung oder Nichtnutzbarkeit von Anchor entstehen – einschließlich jeglichen Vertrauens auf Richtungsanzeigen, Entfernungsschätzungen, Ankunftsbenachrichtigungen oder Wetterinformationen.",
+      "terms.s6.title": "6. Änderungen dieser Bedingungen",
+      "terms.s6.p1":
+        "Wir können diese Nutzungsbedingungen von Zeit zu Zeit anpassen. Aktualisierte Bedingungen treten mit ihrer Veröffentlichung und dem aktualisierten Stand-Datum auf dieser Seite in Kraft. Durch die weitere Nutzung von Anchor erklären Sie sich mit den überarbeiteten Bedingungen einverstanden.",
+      "terms.s7.title": "7. Kontakt",
+      "terms.s7.p1":
+        'Bei Fragen zu diesen Nutzungsbedingungen, zur Lizenzierung oder zu Quellenangaben wenden Sie sich bitte an <a class="inline-link" href="mailto:lin7946dev@outlook.com">lin7946dev@outlook.com</a>.',
+      "terms.related.privacy": "Datenschutzerklärung →",
+      "terms.related.support": "Support & FAQ →",
+
+      /* Support */
+      "support.meta.title": "Support & FAQ — Anchor · Herzenskompass",
+      "support.meta.description":
+        "Support und häufig gestellte Fragen zu Anchor · Herzenskompass für iOS.",
+      "support.hero.eyebrow": "Support · 03",
+      "support.hero.title": "Support & FAQ",
+      "support.hero.lead":
+        "Antworten auf häufige Fragen zu Anchor · Herzenskompass sowie direkter E-Mail-Support.",
+      "support.contact.aria": "Support kontaktieren",
+      "support.contact.title": "Direkter Support",
+      "support.contact.desc":
+        "Bitte geben Sie Ihre iOS-Version, Ihr Gerätemodell und eine kurze Beschreibung Ihres Anliegens an, damit wir Ihnen schnell helfen können.",
+      "support.faq.aria": "Häufig gestellte Fragen",
+      "support.faq.eyebrow": "Häufig gestellte Fragen",
+      "support.faq.q1.title": "Widgets auf Home- und Sperrbildschirm hinzufügen",
+      "support.faq.q1.body":
+        "Halten Sie auf dem Home-Bildschirm einen freien Bereich gedrückt, tippen Sie auf <strong>Bearbeiten &rarr; Widget hinzufügen</strong> (oder auf <strong>+</strong>), suchen Sie nach <strong>Anchor</strong> und wählen Sie die gewünschte Größe. Halten Sie für den Sperrbildschirm diesen gedrückt, tippen Sie auf <strong>Anpassen</strong>, wählen Sie den Widget-Bereich und fügen Sie Anchor hinzu. Halten Sie ein platziertes Widget gedrückt und wählen Sie <strong>Widget bearbeiten</strong>, um einen bestimmten Anker anzupinnen oder dem aktiven Kompassziel zu folgen.",
+      "support.faq.q2.title": "Standort- & Kompassgenauigkeit",
+      "support.faq.q2.body":
+        "Anchor nutzt die Standortfreigabe <strong>Beim Verwenden der App</strong> und das integrierte Magnetometer Ihres iPhones, um Richtung und Entfernung lokal zu berechnen. Wirkt die Nadel versetzt oder unruhig, halten Sie Abstand zu Magnethalterungen, MagSafe-Zubehör oder Stahlkonstruktionen, prüfen Sie unter <strong>iOS-Einstellungen &rarr; Datenschutz &amp; Sicherheit &rarr; Ortungsdienste &rarr; Systemdienste</strong>, ob <strong>Kompasskalibrierung</strong> aktiviert ist, und bewegen Sie Ihr Gerät im Freien sanft in einer Acht.",
+      "support.faq.q3.title": "iCloud-Sync zwischen iPhone & iPad",
+      "support.faq.q3.body":
+        "Aktivieren Sie <strong>iCloud-Sync</strong> im Einstellungs-Tab von Anchor, während beide Geräte mit demselben Apple Account angemeldet sind und iCloud Drive aktiviert ist. Ihre Anker, persönlichen Notizen und Besuchsstempel werden automatisch über Ihre private Apple-iCloud-Datenbank synchronisiert. Erscheint eine Änderung nicht sofort, prüfen Sie, ob beide Geräte online sind und der Datensparmodus deaktiviert ist.",
+      "support.faq.q4.title": "Orte aus Karten-Apps importieren",
+      "support.faq.q4.body":
+        "Öffnen Sie Apple Karten, Google Maps oder eine andere unterstützte Karten-App, wählen Sie einen Ort oder eine Stecknadel, tippen Sie auf <strong>Teilen</strong> und wählen Sie <strong>Anchor</strong> im Teilen-Menü, um den Ort direkt als Anker zu sichern. Außerdem können Sie innerhalb von Anchor den QR-Code einer geteilten Entfernungs-Postkarte scannen und den Ort in einem Schritt übernehmen.",
+      "support.faq.q5.title": "Ankunftsradius & Besuchsstempel",
+      "support.faq.q5.body":
+        "Sobald Sie den eingestellten <strong>Ankunftsradius</strong> eines gespeicherten Ankers erreichen, erkennt Anchor Ihre Ankunft und hält den Moment mit einem <strong>Besuchsstempel</strong> zu diesem Ort fest. Sie können den Ankunftsradius jederzeit in den Einstellungen von Anchor anpassen – passend für kleine Cafés, Straßenzüge oder weitläufige Wahrzeichen.",
+      "support.faq.q6.title": "Datenschutz & Offline-Nutzung",
+      "support.faq.q6.body":
+        "Gespeicherte Orte, Kompasspeilungen, Luftliniendistanzen und die Suche im integrierten globalen Städteindex funktionieren vollständig offline – ohne Tracking, ohne Werbung und ohne Entwickler-Server. Optionale Online-Funktionen wie die Apple-MapKit-Suche, Routenvorschauen, Zielwetter über Apple WeatherKit und die private iCloud-Synchronisierung kommunizieren nur dann direkt mit Apple-Diensten, wenn Sie diese aktiv nutzen oder einschalten.",
+      "support.related.privacy": "Datenschutzerklärung →",
+      "support.related.terms": "Nutzungsbedingungen →"
+    },
+
+    es: {
+      /* Common */
+      "common.brandName": "Anchor",
+      "common.brandHomeAria": "Inicio de Anchor",
+      "common.navAria": "Navegación principal",
+      "common.langAria": "Idioma",
+      "common.nav.privacy": "Privacidad",
+      "common.nav.terms": "Condiciones",
+      "common.nav.support": "Soporte",
+      "common.relatedAria": "Páginas relacionadas",
+      "common.footer.overview": "Resumen",
+      "common.footer.privacy": "Política de privacidad",
+      "common.footer.terms": "Condiciones de uso",
+      "common.footer.support": "Soporte",
+
+      /* Home */
+      "home.meta.title": "Anchor · Brújula del corazón — Avisos legales y soporte",
+      "home.meta.description":
+        "Política de privacidad, condiciones de uso y centro de soporte oficiales de Anchor · Brújula del corazón para iOS.",
+      "home.hero.eyebrow": "App para iOS · Legal y soporte",
+      "home.hero.title": "Anchor · Brújula del corazón",
+      "home.hero.lead":
+        "Una brújula serena para los lugares y las personas que te importan: muestra rumbo, distancia en línea recta, matasellos de visita e instantes lejanos de forma privada en tu iPhone y iPad.",
+      "home.cards.aria": "Documentación",
+      "home.cards.privacy.title": "Política de privacidad",
+      "home.cards.privacy.desc":
+        "Cero rastreo, sin servidores del desarrollador, cálculo de ubicación en el dispositivo y sincronización privada opcional con iCloud.",
+      "home.cards.privacy.cta": "Leer política",
+      "home.cards.terms.title": "Condiciones de uso",
+      "home.cards.terms.desc":
+        "Licencia del App Store, aviso de orientación y seguridad, responsabilidad al compartir y créditos.",
+      "home.cards.terms.cta": "Leer condiciones",
+      "home.cards.support.title": "Soporte y preguntas frecuentes",
+      "home.cards.support.desc":
+        "Guías sobre widgets de pantalla de inicio y bloqueo, precisión de la brújula, sincronización con iCloud, importación de lugares y contacto.",
+      "home.cards.support.cta": "Ver soporte",
+      "home.contact.aria": "Contacto",
+      "home.contact.title": "¿Necesitas ayuda con Anchor?",
+      "home.contact.desc":
+        "Tus preguntas, sugerencias o consultas sobre privacidad son siempre bienvenidas por correo electrónico.",
+
+      /* Privacy */
+      "privacy.meta.title": "Política de privacidad — Anchor · Brújula del corazón",
+      "privacy.meta.description":
+        "Política de privacidad de Anchor · Brújula del corazón. Cero rastreo, sin servidores del desarrollador, cálculo local y sincronización privada opcional con iCloud.",
+      "privacy.hero.eyebrow": "Legal · 01",
+      "privacy.hero.title": "Política de privacidad",
+      "privacy.hero.lead":
+        "Anchor está diseñado desde su base para que tus lugares, recuerdos y ubicación te pertenezcan exclusivamente a ti.",
+      "privacy.hero.metaProduct":
+        "<strong>Producto:</strong> Anchor · Brújula del corazón (iOS)",
+      "privacy.hero.metaDate":
+        "<strong>Fecha de entrada en vigor:</strong> 12 de diciembre de 2026",
+      "privacy.summary.aria": "Resumen de privacidad",
+      "privacy.summary.eyebrow": "De un vistazo",
+      "privacy.summary.item1":
+        "<strong>Cero rastreo</strong> — Nunca te rastreamos entre apps ni sitios web.",
+      "privacy.summary.item2":
+        "<strong>Sin anuncios ni SDK de analítica</strong> — Cero publicidad de terceros o telemetría de comportamiento.",
+      "privacy.summary.item3":
+        "<strong>Sin servidores del desarrollador</strong> — El desarrollador de Anchor no recopila, recibe ni almacena tus datos.",
+      "privacy.summary.item4":
+        "<strong>Sin cuenta obligatoria</strong> — Empieza a usar Anchor al instante sin registrarte.",
+      "privacy.s1.title": "1. Descripción general y compromiso de privacidad",
+      "privacy.s1.p1":
+        "Esta Política de privacidad explica cómo <strong>Anchor</strong> («nosotros»), creada por el desarrollador de Anchor, trata la información cuando utilizas la app de Anchor para iOS, sus widgets de pantalla de inicio y pantalla bloqueada, y su extensión para compartir.",
+      "privacy.s1.p2":
+        'En estricta consonancia con nuestro Manifiesto de privacidad de Apple (<span class="code-pill">PrivacyInfo.xcprivacy</span>), Anchor no realiza ningún rastreo entre apps (<span class="code-pill">NSPrivacyTracking = false</span>) y no recopila ningún tipo de datos hacia infraestructuras controladas por el desarrollador (<span class="code-pill">NSPrivacyCollectedDataTypes = []</span>).',
+      "privacy.s2.title": "2. Datos de ubicación",
+      "privacy.s2.p1":
+        "Cuando concedes permiso de ubicación, Anchor lee la posición de tu dispositivo únicamente de forma local mediante Apple CoreLocation para calcular la distancia en línea recta, el rumbo de la brújula, la detección de llegada y la visualización en widgets.",
+      "privacy.s2.li1":
+        "Tu ubicación en tiempo real <strong>nunca se sube</strong> a ningún servidor del desarrollador ni se vende o comparte con anunciantes.",
+      "privacy.s2.li2":
+        "Puedes revocar el permiso de ubicación en cualquier momento desde <strong>Ajustes de iOS &rarr; Privacidad y seguridad &rarr; Localización &rarr; Anchor</strong>.",
+      "privacy.s2.li3":
+        "Al revocar el permiso se detiene de inmediato el acceso a la ubicación y se borran las lecturas en vivo de los widgets de Anchor.",
+      "privacy.s3.title": "3. Anclas, notas y matasellos de visita",
+      "privacy.s3.p1":
+        "Tus anclas guardadas, nombres de lugares, coordenadas, notas personales y matasellos de visita se almacenan localmente en tu dispositivo.",
+      "privacy.s3.p2":
+        "Si decides activar la <strong>Sincronización en iCloud</strong>, tus datos se sincronizan entre tus dispositivos Apple personales exclusivamente a través de tu propia <strong>base de datos privada de Apple iCloud (CloudKit Private Database)</strong>. El desarrollador de Anchor no tiene acceso a tu base privada de iCloud y no puede ver, leer ni recuperar su contenido.",
+      "privacy.s4.title": "4. Luz del día y clima en destino (opcional)",
+      "privacy.s4.p1":
+        "Anchor ofrece una función opcional que muestra la luz ambiental y el clima actual de tus destinos guardados. Al activarla, Anchor envía <strong>únicamente las coordenadas geográficas de tu ancla de destino guardada</strong> —nunca tu propia ubicación actual— directamente a <strong>Apple WeatherKit</strong>, y guarda la respuesta en caché en tu dispositivo.",
+      "privacy.s4.p2":
+        "Puedes desactivar «Luz del día y clima» en cualquier momento desde los Ajustes de Anchor.",
+      "privacy.s5.title": "5. Mapas, búsqueda y rutas",
+      "privacy.s5.p1":
+        "Para ayudarte a encontrar lugares con rapidez y privacidad, Anchor combina un índice mundial de ciudades sin conexión integrado (derivado de GeoNames bajo licencia CC BY 4.0) con <strong>Apple MapKit</strong> para la búsqueda en línea, visualización de mapas y estimación de rutas.",
+      "privacy.s5.p2":
+        "Cualquier búsqueda en línea, carga de mapas o cálculo de ruta enviado mediante Apple MapKit es procesado directamente por Apple conforme a la Política de privacidad de Apple.",
+      "privacy.s6.title": "6. Postales de distancia, cámara, fotos y extensión para compartir",
+      "privacy.s6.li1":
+        "<strong>Postales de distancia:</strong> Las imágenes de las postales se generan localmente en tu dispositivo solo cuando decides crear o compartir una. Los códigos QR están desactivados de forma predeterminada y dispones de interruptores específicos para ocultar tu dirección de origen y tu nota personal antes de exportar.",
+      "privacy.s6.li2":
+        "<strong>Extensión para compartir:</strong> Los enlaces o lugares externos se importan únicamente cuando eliges Anchor de forma activa en la hoja para compartir de iOS.",
+      "privacy.s6.li3":
+        "<strong>Cámara (opcional):</strong> Solo se solicita si decides escanear el código QR de una postal de Anchor compartida. Los fotogramas de la cámara se procesan estrictamente en el dispositivo y jamás se guardan ni transmiten.",
+      "privacy.s6.li4":
+        "<strong>Fototeca solo para añadir (opcional):</strong> Solo se solicita cuando eliges guardar una postal generada en tu app Fotos. Anchor no lee tus fotos existentes.",
+      "privacy.s7.title": "7. Almacenamiento compartido en el dispositivo (UserDefaults y App Group)",
+      "privacy.s7.p1":
+        'De acuerdo con nuestro Manifiesto de privacidad de Apple (<span class="code-pill">NSPrivacyAccessedAPICategoryUserDefaults</span>, motivos <span class="code-pill">CA92.1</span> y <span class="code-pill">1C8F.1</span>), Anchor utiliza UserDefaults locales y un contenedor App Group de Apple únicamente para conservar tus preferencias (unidades de distancia, apariencia y rango de llegada) e instantáneas ligeras de visualización compartidas entre la app principal, sus widgets de inicio y bloqueo, y su extensión para compartir. Este almacenamiento nunca sale de tu dispositivo.',
+      "privacy.s8.title": "8. Eliminación de datos y tu control",
+      "privacy.s8.p1":
+        "Mantienes el control total sobre todos los datos creados en Anchor:",
+      "privacy.s8.li1":
+        "Elimina anclas individuales, notas o matasellos de visita en cualquier momento dentro de la app.",
+      "privacy.s8.li2":
+        "Borra todos los datos locales desinstalando Anchor de tu dispositivo.",
+      "privacy.s8.li3":
+        "Desactiva la sincronización con iCloud en los Ajustes de Anchor o elimina los datos de Anchor en iCloud desde <strong>Ajustes de iOS &rarr; Cuenta de Apple &rarr; iCloud</strong>.",
+      "privacy.s9.title": "9. Privacidad de los menores",
+      "privacy.s9.p1":
+        "Anchor no recopila información personal de ningún usuario y, por consiguiente, no recopila intencionadamente datos personales de menores de 13 años (o de la edad mínima de consentimiento digital aplicable en tu jurisdicción).",
+      "privacy.s10.title": "10. Cambios en esta política",
+      "privacy.s10.p1":
+        "Podemos actualizar esta Política de privacidad periódicamente para reflejar mejoras de la app o requisitos legales. Cualquier cambio se publicará en esta página indicando la nueva fecha de entrada en vigor.",
+      "privacy.s11.title": "11. Contacto",
+      "privacy.s11.p1":
+        'Si tienes preguntas sobre esta Política de privacidad o sobre cómo Anchor trata tu información, escríbenos a <a class="inline-link" href="mailto:lin7946dev@outlook.com">lin7946dev@outlook.com</a>.',
+      "privacy.related.terms": "Condiciones de uso →",
+      "privacy.related.support": "Soporte y preguntas frecuentes →",
+
+      /* Terms */
+      "terms.meta.title": "Condiciones de uso — Anchor · Brújula del corazón",
+      "terms.meta.description":
+        "Condiciones de uso, aviso de seguridad espacial y atribuciones de terceros de Anchor · Brújula del corazón.",
+      "terms.hero.eyebrow": "Legal · 02",
+      "terms.hero.title": "Condiciones de uso",
+      "terms.hero.lead":
+        "Lee atentamente estas condiciones y el aviso de seguridad espacial antes de utilizar Anchor · Brújula del corazón.",
+      "terms.hero.metaProduct":
+        "<strong>Producto:</strong> Anchor · Brújula del corazón (iOS)",
+      "terms.hero.metaDate":
+        "<strong>Fecha de entrada en vigor:</strong> 12 de diciembre de 2026",
+      "terms.disclaimer.aria": "Aviso importante sobre orientación y seguridad",
+      "terms.disclaimer.label": "Aviso importante · Orientación y seguridad",
+      "terms.disclaimer.title":
+        "Solo como recuerdo personal y referencia — No apto para navegación crítica de seguridad",
+      "terms.disclaimer.p1":
+        "Los rumbos de brújula, distancias en línea recta o estimadas, avisos de llegada, matasellos de visita y datos meteorológicos en destino de Anchor se ofrecen exclusivamente como recuerdo personal, vínculo emocional y referencia cotidiana.",
+      "terms.disclaimer.p2":
+        "<strong>No utilices Anchor para navegación de seguridad en automóvil, bicicleta o a pie, aviación, navegación marítima o náutica, supervivencia en entornos naturales, topografía ni rescate de emergencia.</strong> Las interferencias magnéticas, estructuras metálicas, fundas o accesorios con imanes, la atenuación de señal en interiores, el estado de calibración de los sensores y la deriva del GPS pueden afectar significativamente a la precisión del rumbo y la distancia. Mantén siempre la atención en tu entorno físico y respeta la señalización oficial y la normativa local.",
+      "terms.s1.title": "1. Licencia y CLUF estándar de Apple",
+      "terms.s1.p1":
+        '<strong>Anchor · Brújula del corazón</strong> es una aplicación de pago para iOS concedida bajo licencia —no vendida— por el desarrollador de Anchor a través del App Store de Apple. Al descargar o utilizar Anchor aceptas estas Condiciones de uso además del <a class="inline-link" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener noreferrer">Contrato de licencia de usuario final de aplicación con licencia (CLUF estándar)</a> de Apple.',
+      "terms.s1.p2":
+        "Las compras, la facturación, la disponibilidad de En familia y las solicitudes de reembolso son gestionadas exclusivamente por Apple conforme a los Términos y condiciones de los Servicios Multimedia de Apple. En caso de conflicto entre estas Condiciones y el CLUF estándar de Apple respecto a la licencia del App Store o la función de Apple como distribuidor, prevalecerá el CLUF estándar de Apple.",
+      "terms.s2.title": "2. Contenido del usuario y responsabilidad al compartir",
+      "terms.s2.p1":
+        "Conservas la plena titularidad sobre todas las anclas, coordenadas, notas personales, matasellos de visita y postales de distancia que crees en Anchor.",
+      "terms.s2.p2":
+        "Cuando decidas exportar o compartir una postal de distancia o un enlace de lugar, eres el único responsable de revisar los datos incluidos (como coordenadas, dirección de origen, notas personales o códigos QR opcionales) y de respetar la privacidad, el consentimiento y la seguridad propios y de terceros.",
+      "terms.s3.title": "3. Servicios de terceros y atribuciones de código abierto",
+      "terms.s3.p1":
+        "Anchor integra determinados servicios del sistema de Apple y recursos bajo licencias abiertas. La disponibilidad y exactitud de los servicios en red de Apple dependen de la conectividad de tu dispositivo y del estado de los servicios de Apple.",
+      "terms.s3.attr1.title": "Apple MapKit",
+      "terms.s3.attr1.desc":
+        "Mapas, búsqueda de lugares en línea y estimación de rutas proporcionados por Apple Inc.",
+      "terms.s3.attr2.title": "Apple WeatherKit",
+      "terms.s3.attr2.desc":
+        "Datos meteorológicos opcionales del destino proporcionados por Apple Inc.",
+      "terms.s3.attr3.title": "Apple iCloud (CloudKit)",
+      "terms.s3.attr3.desc":
+        "Sincronización opcional entre dispositivos almacenada en tu base de datos privada personal de Apple iCloud.",
+      "terms.s3.attr4.title": "GeoNames (CC BY 4.0)",
+      "terms.s3.attr4.desc":
+        "Índice mundial de ciudades sin conexión integrado, derivado de datos geográficos de GeoNames bajo licencia Creative Commons Atribución 4.0 Internacional.",
+      "terms.s3.attr5.title": "Tipografía Outfit (SIL OFL 1.1)",
+      "terms.s3.attr5.desc":
+        "La tipografía de Anchor incluye la fuente Outfit, distribuida bajo la licencia SIL Open Font License, versión 1.1.",
+      "terms.s4.title": "4. Exclusión de garantías",
+      "terms.s4.p1":
+        "En la máxima medida permitida por la legislación aplicable, Anchor se proporciona <strong>«TAL CUAL»</strong> y <strong>«SEGÚN DISPONIBILIDAD»</strong>, sin garantías de ningún tipo, ya sean expresas, implícitas o legales, incluidas las garantías implícitas de comerciabilidad, idoneidad para un fin determinado, exactitud o ausencia de infracción. No garantizamos que las lecturas de brújula, distancias, datos meteorológicos o la sincronización con iCloud funcionen sin interrupciones ni errores.",
+      "terms.s5.title": "5. Limitación de responsabilidad",
+      "terms.s5.p1":
+        "En la máxima medida permitida por la ley aplicable, el desarrollador de Anchor no será responsable de ningún daño indirecto, incidental, especial, consecuente o punitivo, ni de lesiones personales, daños materiales o pérdida de datos derivados del uso o la imposibilidad de uso de Anchor, incluida cualquier confianza depositada en rumbos, estimaciones de distancia, avisos de llegada o información meteorológica remota.",
+      "terms.s6.title": "6. Cambios en estas condiciones",
+      "terms.s6.p1":
+        "Podemos actualizar estas Condiciones de uso ocasionalmente. Las condiciones revisadas entrarán en vigor al publicarse en esta página con una nueva fecha de vigencia. El uso continuado de Anchor tras una actualización implica la aceptación de las nuevas condiciones.",
+      "terms.s7.title": "7. Contacto",
+      "terms.s7.p1":
+        'Para cualquier consulta sobre estas Condiciones de uso, licencias o atribuciones, escríbenos a <a class="inline-link" href="mailto:lin7946dev@outlook.com">lin7946dev@outlook.com</a>.',
+      "terms.related.privacy": "Política de privacidad →",
+      "terms.related.support": "Soporte y preguntas frecuentes →",
+
+      /* Support */
+      "support.meta.title": "Soporte y preguntas frecuentes — Anchor · Brújula del corazón",
+      "support.meta.description":
+        "Soporte y preguntas frecuentes sobre Anchor · Brújula del corazón para iOS.",
+      "support.hero.eyebrow": "Soporte · 03",
+      "support.hero.title": "Soporte y preguntas frecuentes",
+      "support.hero.lead":
+        "Respuestas a las dudas más habituales sobre Anchor · Brújula del corazón y atención directa por correo electrónico.",
+      "support.contact.aria": "Contactar con soporte",
+      "support.contact.title": "Soporte directo",
+      "support.contact.desc":
+        "Incluye tu versión de iOS, el modelo de tu dispositivo y una breve descripción de lo ocurrido para ayudarte cuanto antes.",
+      "support.faq.aria": "Preguntas frecuentes",
+      "support.faq.eyebrow": "Preguntas frecuentes",
+      "support.faq.q1.title": "Añadir widgets en la pantalla de inicio y de bloqueo",
+      "support.faq.q1.body":
+        "En la pantalla de inicio, mantén pulsada una zona vacía, toca <strong>Editar &rarr; Añadir widget</strong> (o el botón <strong>+</strong>), busca <strong>Anchor</strong> y elige el tamaño que prefieras. En la pantalla bloqueada, mantén pulsada la pantalla, toca <strong>Personalizar</strong>, selecciona el área de widgets y añade Anchor. Mantén pulsado cualquier widget colocado y toca <strong>Editar widget</strong> para fijar un ancla concreta o seguir el objetivo activo de la brújula.",
+      "support.faq.q2.title": "Ubicación y precisión de la brújula",
+      "support.faq.q2.body":
+        "Anchor utiliza el permiso de ubicación <strong>Cuando se use la app</strong> y el magnetómetro integrado del iPhone para calcular rumbo y distancia en el dispositivo. Si notas la aguja desviada o inestable, aléjate de soportes magnéticos, accesorios MagSafe o estructuras metálicas, comprueba que <strong>Calibración de la brújula</strong> esté activada en <strong>Ajustes de iOS &rarr; Privacidad y seguridad &rarr; Localización &rarr; Servicios del sistema</strong> e inclina suavemente el dispositivo dibujando un ocho al aire libre.",
+      "support.faq.q3.title": "Sincronización en iCloud entre iPhone y iPad",
+      "support.faq.q3.body":
+        "Activa <strong>Sincronización en iCloud</strong> en la pestaña Ajustes de Anchor habiendo iniciado sesión con la misma Cuenta de Apple y con iCloud Drive activado en cada dispositivo. Tus anclas, notas personales y matasellos de visita se sincronizan automáticamente mediante tu base de datos privada de Apple iCloud. Si un cambio tarda en aparecer, verifica que ambos dispositivos tengan conexión y no estén en modo de datos reducidos.",
+      "support.faq.q4.title": "Importar lugares desde apps de mapas",
+      "support.faq.q4.body":
+        "Abre Mapas de Apple, Google Maps u otra app de mapas compatible, selecciona un lugar o marcador, toca el botón <strong>Compartir</strong> de iOS y elige <strong>Anchor</strong> en la hoja para compartir para guardarlo directamente como ancla. También puedes escanear desde Anchor el código QR de una postal de distancia compartida por un amigo para añadir su lugar en un solo paso.",
+      "support.faq.q5.title": "Rango de llegada y matasellos de visita",
+      "support.faq.q5.body":
+        "Cuando te acercas dentro del <strong>Rango de llegada</strong> configurado para un ancla guardada, Anchor reconoce tu llegada y te permite conmemorar el momento con un <strong>matasellos de visita</strong> junto a ese lugar. Puedes cambiar el rango predeterminado en cualquier momento desde los Ajustes de Anchor para adaptarlo a cafeterías, barrios o grandes monumentos.",
+      "support.faq.q6.title": "Privacidad y uso sin conexión",
+      "support.faq.q6.body":
+        "Anchor funciona sin conexión para tus lugares guardados, rumbos de brújula, distancia en línea recta y búsquedas en su índice mundial de ciudades integrado, con cero rastreo, sin anuncios y sin servidores del desarrollador. Las funciones en línea opcionales —como búsqueda y rutas con Apple MapKit, clima en destino con Apple WeatherKit y sincronización privada en iCloud— se comunican directamente con los servicios de Apple solo cuando las usas o activas.",
+      "support.related.privacy": "Política de privacidad →",
+      "support.related.terms": "Condiciones de uso →"
+    },
+
+    it: {
+      /* Common */
+      "common.brandName": "Anchor",
+      "common.brandHomeAria": "Home di Anchor",
+      "common.navAria": "Navigazione principale",
+      "common.langAria": "Lingua",
+      "common.nav.privacy": "Privacy",
+      "common.nav.terms": "Condizioni",
+      "common.nav.support": "Supporto",
+      "common.relatedAria": "Pagine correlate",
+      "common.footer.overview": "Panoramica",
+      "common.footer.privacy": "Informativa sulla privacy",
+      "common.footer.terms": "Condizioni d’uso",
+      "common.footer.support": "Supporto",
+
+      /* Home */
+      "home.meta.title": "Anchor · Bussola del cuore — Note legali e supporto",
+      "home.meta.description":
+        "Informativa sulla privacy, condizioni d’uso e centro assistenza ufficiali di Anchor · Bussola del cuore per iOS.",
+      "home.hero.eyebrow": "App iOS · Note legali e supporto",
+      "home.hero.title": "Anchor · Bussola del cuore",
+      "home.hero.lead":
+        "Una bussola silenziosa dedicata ai luoghi e alle persone che porti nel cuore: mostra direzione, distanza in linea d’aria, timbri di visita e atmosfera lontana in totale riservatezza su iPhone e iPad.",
+      "home.cards.aria": "Documentazione",
+      "home.cards.privacy.title": "Informativa sulla privacy",
+      "home.cards.privacy.desc":
+        "Zero tracciamento, nessun server dello sviluppatore, calcolo della posizione sul dispositivo e sincronizzazione iCloud privata facoltativa.",
+      "home.cards.privacy.cta": "Leggi l’informativa",
+      "home.cards.terms.title": "Condizioni d’uso",
+      "home.cards.terms.desc":
+        "Termini di licenza App Store, avvertenza su orientamento e sicurezza, responsabilità di condivisione e riconoscimenti.",
+      "home.cards.terms.cta": "Leggi le condizioni",
+      "home.cards.support.title": "Supporto e FAQ",
+      "home.cards.support.desc":
+        "Guide per widget sulla schermata Home e di blocco, precisione della bussola, sincronizzazione iCloud, importazione dei luoghi e contatti.",
+      "home.cards.support.cta": "Vai al supporto",
+      "home.contact.aria": "Contatto",
+      "home.contact.title": "Hai bisogno di aiuto con Anchor?",
+      "home.contact.desc":
+        "Domande, suggerimenti o richieste relative alla privacy sono sempre benvenuti via e-mail.",
+
+      /* Privacy */
+      "privacy.meta.title": "Informativa sulla privacy — Anchor · Bussola del cuore",
+      "privacy.meta.description":
+        "Informativa sulla privacy di Anchor · Bussola del cuore. Zero tracciamento, nessun server dello sviluppatore, calcolo locale e sincronizzazione iCloud privata facoltativa.",
+      "privacy.hero.eyebrow": "Note legali · 01",
+      "privacy.hero.title": "Informativa sulla privacy",
+      "privacy.hero.lead":
+        "Anchor è progettata fin dalle fondamenta affinché i tuoi luoghi, i tuoi ricordi e la tua posizione restino esclusivamente tuoi.",
+      "privacy.hero.metaProduct":
+        "<strong>Prodotto:</strong> Anchor · Bussola del cuore (iOS)",
+      "privacy.hero.metaDate":
+        "<strong>Data di efficacia:</strong> 12 dicembre 2026",
+      "privacy.summary.aria": "Riepilogo sulla privacy",
+      "privacy.summary.eyebrow": "In sintesi",
+      "privacy.summary.item1":
+        "<strong>Zero tracciamento</strong> — Non ti tracciamo mai tra app o siti web.",
+      "privacy.summary.item2":
+        "<strong>Nessuna pubblicità né SDK di analisi</strong> — Zero reti pubblicitarie di terze parti o telemetria comportamentale.",
+      "privacy.summary.item3":
+        "<strong>Nessun server dello sviluppatore</strong> — Lo sviluppatore di Anchor non raccoglie, riceve né conserva i tuoi dati.",
+      "privacy.summary.item4":
+        "<strong>Nessun account richiesto</strong> — Inizia subito a usare Anchor senza alcuna registrazione.",
+      "privacy.s1.title": "1. Panoramica e impegno per la riservatezza",
+      "privacy.s1.p1":
+        "La presente Informativa sulla privacy spiega come <strong>Anchor</strong> («noi»), realizzata dallo sviluppatore di Anchor, gestisce le informazioni quando utilizzi l’app iOS Anchor, i widget per la schermata Home e la schermata di blocco e l’estensione di condivisione.",
+      "privacy.s1.p2":
+        'In rigorosa conformità con il nostro Privacy Manifest Apple (<span class="code-pill">PrivacyInfo.xcprivacy</span>), Anchor non effettua alcun tracciamento tra app (<span class="code-pill">NSPrivacyTracking = false</span>) e non raccoglie alcuna categoria di dati verso infrastrutture controllate dallo sviluppatore (<span class="code-pill">NSPrivacyCollectedDataTypes = []</span>).',
+      "privacy.s2.title": "2. Dati sulla posizione",
+      "privacy.s2.p1":
+        "Quando concedi l’autorizzazione alla posizione, Anchor legge la posizione del dispositivo esclusivamente in locale tramite Apple CoreLocation per calcolare distanza in linea d’aria, direzione della bussola, rilevamento dell’arrivo e visualizzazione nei widget.",
+      "privacy.s2.li1":
+        "La tua posizione in tempo reale <strong>non viene mai caricata</strong> su server dello sviluppatore e non viene mai venduta né condivisa con inserzionisti.",
+      "privacy.s2.li2":
+        "Puoi revocare l’autorizzazione alla posizione in qualsiasi momento da <strong>Impostazioni iOS &rarr; Privacy e sicurezza &rarr; Localizzazione &rarr; Anchor</strong>.",
+      "privacy.s2.li3":
+        "La revoca dell’autorizzazione interrompe immediatamente l’accesso alla posizione e cancella le letture in tempo reale dai widget di Anchor.",
+      "privacy.s3.title": "3. Ancore, note e timbri di visita",
+      "privacy.s3.p1":
+        "Le ancore salvate, i nomi dei luoghi, le coordinate, le note personali e i timbri di visita sono memorizzati localmente sul tuo dispositivo.",
+      "privacy.s3.p2":
+        "Se scegli di attivare la <strong>Sincronizzazione iCloud</strong>, i tuoi dati vengono sincronizzati tra i tuoi dispositivi Apple personali esclusivamente tramite il tuo <strong>database privato Apple iCloud (CloudKit Private Database)</strong>. Lo sviluppatore di Anchor non ha alcun accesso al tuo database privato iCloud e non può visualizzarne, leggerne né recuperarne i dati.",
+      "privacy.s4.title": "4. Luce e meteo a destinazione (facoltativo)",
+      "privacy.s4.p1":
+        "Anchor offre una funzione facoltativa che mostra la luce del giorno e il meteo attuale delle tue destinazioni salvate. Quando è attiva, Anchor invia <strong>esclusivamente le coordinate geografiche dell’ancora di destinazione salvata</strong> — mai la tua posizione attuale — direttamente ad <strong>Apple WeatherKit</strong>, memorizzando la risposta nella cache locale del dispositivo.",
+      "privacy.s4.p2":
+        "Puoi disattivare «Luce e meteo» in qualsiasi momento nelle Impostazioni interne di Anchor.",
+      "privacy.s5.title": "5. Mappe, ricerca e percorsi",
+      "privacy.s5.p1":
+        "Per aiutarti a trovare i luoghi in modo rapido e riservato, Anchor affianca un indice globale di città offline integrato (derivato da GeoNames con licenza CC BY 4.0) ad <strong>Apple MapKit</strong> per la ricerca online, il rendering delle mappe e la stima dei percorsi.",
+      "privacy.s5.p2":
+        "Qualsiasi ricerca online, tassello di mappa o richiesta di percorso inviata tramite Apple MapKit viene elaborata direttamente da Apple in conformità con l’Informativa sulla privacy di Apple.",
+      "privacy.s6.title": "6. Cartoline di distanza, fotocamera, foto ed estensione di condivisione",
+      "privacy.s6.li1":
+        "<strong>Cartoline di distanza:</strong> Le immagini delle cartoline vengono generate localmente sul dispositivo solo quando scegli esplicitamente di crearne o condividerne una. I codici QR sono disattivati per impostazione predefinita e appositi interruttori ti consentono di nascondere direzione di partenza e nota personale prima dell’esportazione.",
+      "privacy.s6.li2":
+        "<strong>Estensione di condivisione:</strong> Link o luoghi esterni vengono importati solo quando selezioni attivamente Anchor nel menu di condivisione di iOS.",
+      "privacy.s6.li3":
+        "<strong>Fotocamera (facoltativa):</strong> Richiesta solo se scegli di scansionare il codice QR su una cartolina Anchor condivisa. I fotogrammi della fotocamera vengono elaborati esclusivamente sul dispositivo e non vengono mai salvati né trasmessi.",
+      "privacy.s6.li4":
+        "<strong>Libreria Foto in sola aggiunta (facoltativa):</strong> Richiesta solo quando decidi di salvare una cartolina generata nell’app Foto. Anchor non legge mai la tua libreria fotografica esistente.",
+      "privacy.s7.title": "7. Archiviazione condivisa sul dispositivo (UserDefaults e App Group)",
+      "privacy.s7.p1":
+        'In conformità con il nostro Privacy Manifest Apple (<span class="code-pill">NSPrivacyAccessedAPICategoryUserDefaults</span>, motivazioni <span class="code-pill">CA92.1</span> e <span class="code-pill">1C8F.1</span>), Anchor utilizza UserDefaults locali e un contenitore Apple App Group esclusivamente per conservare le tue preferenze (come unità di distanza, aspetto e raggio d’arrivo) e istantanee leggere condivise tra l’app principale Anchor, i widget della schermata Home e di blocco e l’estensione di condivisione. Questi dati non lasciano mai il dispositivo.',
+      "privacy.s8.title": "8. Eliminazione dei dati e pieno controllo",
+      "privacy.s8.p1":
+        "Mantieni il pieno controllo su tutti i dati creati in Anchor:",
+      "privacy.s8.li1":
+        "Elimina singole ancore, note o timbri di visita in qualsiasi momento direttamente nell’app.",
+      "privacy.s8.li2":
+        "Rimuovi tutti i dati locali disinstallando Anchor dal dispositivo.",
+      "privacy.s8.li3":
+        "Disattiva la sincronizzazione iCloud nelle Impostazioni di Anchor oppure elimina i dati iCloud di Anchor in <strong>Impostazioni iOS &rarr; Apple Account &rarr; iCloud</strong>.",
+      "privacy.s9.title": "9. Privacy dei minori",
+      "privacy.s9.p1":
+        "Poiché Anchor non raccoglie informazioni personali da alcun utente, non raccoglie consapevolmente dati personali di minori di 13 anni (o dell’età minima prevista per il consenso digitale nella tua giurisdizione).",
+      "privacy.s10.title": "10. Modifiche alla presente informativa",
+      "privacy.s10.p1":
+        "Potremmo aggiornare periodicamente la presente Informativa sulla privacy per riflettere novità dell’app o obblighi normativi. Eventuali modifiche saranno pubblicate su questa pagina con la data di efficacia aggiornata.",
+      "privacy.s11.title": "11. Contatti",
+      "privacy.s11.p1":
+        'Per qualsiasi domanda su questa Informativa sulla privacy o sul trattamento delle informazioni in Anchor, contattaci all’indirizzo <a class="inline-link" href="mailto:lin7946dev@outlook.com">lin7946dev@outlook.com</a>.',
+      "privacy.related.terms": "Condizioni d’uso →",
+      "privacy.related.support": "Supporto e FAQ →",
+
+      /* Terms */
+      "terms.meta.title": "Condizioni d’uso — Anchor · Bussola del cuore",
+      "terms.meta.description":
+        "Condizioni d’uso, avvertenza sulla sicurezza spaziale e riconoscimenti di terze parti per Anchor · Bussola del cuore.",
+      "terms.hero.eyebrow": "Note legali · 02",
+      "terms.hero.title": "Condizioni d’uso",
+      "terms.hero.lead":
+        "Ti invitiamo a leggere attentamente le presenti condizioni e l’avvertenza sulla sicurezza spaziale prima di utilizzare Anchor · Bussola del cuore.",
+      "terms.hero.metaProduct":
+        "<strong>Prodotto:</strong> Anchor · Bussola del cuore (iOS)",
+      "terms.hero.metaDate":
+        "<strong>Data di efficacia:</strong> 12 dicembre 2026",
+      "terms.disclaimer.aria": "Avvertenza importante su orientamento e sicurezza",
+      "terms.disclaimer.label": "Avvertenza importante · Orientamento e sicurezza",
+      "terms.disclaimer.title":
+        "Solo per ricordo personale e riferimento — Non destinata alla navigazione critica per la sicurezza",
+      "terms.disclaimer.p1":
+        "Direzioni della bussola, distanze in linea d’aria o stimate, avvisi d’arrivo, timbri di visita e meteo a destinazione in Anchor sono forniti esclusivamente come ricordo personale, legame affettivo e riferimento indicativo.",
+      "terms.disclaimer.p2":
+        "<strong>Non utilizzare Anchor per la navigazione stradale, ciclistica o pedonale legata alla sicurezza, per l’aviazione, la navigazione marittima o nautica, l’orientamento di sopravvivenza, i rilievi topografici o il soccorso d’emergenza.</strong> Interferenze magnetiche, strutture metalliche, custodie o accessori magnetici, attenuazione del segnale al chiuso, stato di calibrazione dei sensori e deriva GPS possono influire sensibilmente sulla precisione di direzione e distanza. Presta sempre attenzione all’ambiente circostante e rispetta la segnaletica ufficiale e le norme locali.",
+      "terms.s1.title": "1. Licenza ed EULA standard di Apple",
+      "terms.s1.p1":
+        '<strong>Anchor · Bussola del cuore</strong> è un’applicazione iOS a pagamento concessa in licenza, e non venduta, dallo sviluppatore di Anchor tramite Apple App Store. Scaricando o utilizzando Anchor accetti le presenti Condizioni d’uso unitamente al <a class="inline-link" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener noreferrer">Contratto di licenza con l’utente finale per le applicazioni concesse in licenza (EULA standard)</a> di Apple.',
+      "terms.s1.p2":
+        "Acquisti, fatturazione, idoneità a «In famiglia» e richieste di rimborso sono gestiti esclusivamente da Apple secondo i Termini e condizioni dei Servizi multimediali Apple. In caso di conflitto tra le presenti Condizioni e l’EULA standard di Apple in merito alla licenza App Store o al ruolo di distributore di Apple, prevale l’EULA standard di Apple.",
+      "terms.s2.title": "2. Contenuti dell’utente e responsabilità di condivisione",
+      "terms.s2.p1":
+        "Mantieni la piena proprietà di tutte le ancore, coordinate, note personali, timbri di visita e cartoline di distanza che crei in Anchor.",
+      "terms.s2.p2":
+        "Quando scegli di esportare o condividere una cartolina di distanza o il link di un luogo, sei l’unico responsabile della verifica dei dettagli inclusi (come coordinate, direzione di partenza, note personali o codici QR facoltativi) e del rispetto della privacy, del consenso e della sicurezza tua e altrui.",
+      "terms.s3.title": "3. Servizi di terze parti e riconoscimenti open source",
+      "terms.s3.p1":
+        "Anchor integra specifici servizi di sistema Apple e risorse con licenza aperta. La disponibilità e l’accuratezza dei servizi Apple basati su rete dipendono dalla connettività del dispositivo e dallo stato dei servizi Apple.",
+      "terms.s3.attr1.title": "Apple MapKit",
+      "terms.s3.attr1.desc":
+        "Mappe, ricerca online dei luoghi e stime dei percorsi fornite da Apple Inc.",
+      "terms.s3.attr2.title": "Apple WeatherKit",
+      "terms.s3.attr2.desc":
+        "Dati meteo facoltativi della destinazione forniti da Apple Inc.",
+      "terms.s3.attr3.title": "Apple iCloud (CloudKit)",
+      "terms.s3.attr3.desc":
+        "Sincronizzazione multi-dispositivo facoltativa salvata nel tuo database privato personale Apple iCloud.",
+      "terms.s3.attr4.title": "GeoNames (CC BY 4.0)",
+      "terms.s3.attr4.desc":
+        "Indice globale offline delle città derivato dai dati geografici GeoNames, concesso in licenza Creative Commons Attribuzione 4.0 Internazionale.",
+      "terms.s3.attr5.title": "Carattere Outfit (SIL OFL 1.1)",
+      "terms.s3.attr5.desc":
+        "La tipografia di Anchor include il carattere Outfit, rilasciato con licenza SIL Open Font License versione 1.1.",
+      "terms.s4.title": "4. Esclusione di garanzie",
+      "terms.s4.p1":
+        "Nella misura massima consentita dalla legge applicabile, Anchor viene fornita <strong>«COSÌ COM’È»</strong> e <strong>«SECONDO DISPONIBILITÀ»</strong>, senza garanzie di alcun tipo, espresse, implicite o di legge, incluse le garanzie implicite di commerciabilità, idoneità a uno scopo specifico, accuratezza o non violazione. Non garantiamo che le indicazioni della bussola, le distanze, i dati meteo o la sincronizzazione iCloud siano privi di interruzioni o errori.",
+      "terms.s5.title": "5. Limitazione di responsabilità",
+      "terms.s5.p1":
+        "Nella misura massima consentita dalla legge applicabile, lo sviluppatore di Anchor non sarà responsabile per danni indiretti, incidentali, speciali, consequenziali o punitivi, né per lesioni personali, danni materiali o perdita di dati derivanti dall’uso o dall’impossibilità di usare Anchor, incluso qualsiasi affidamento su direzioni, stime di distanza, avvisi d’arrivo o informazioni meteo a distanza.",
+      "terms.s6.title": "6. Modifiche alle presenti condizioni",
+      "terms.s6.p1":
+        "Potremmo aggiornare periodicamente le presenti Condizioni d’uso. Le condizioni aggiornate entrano in vigore al momento della pubblicazione su questa pagina con la nuova data di efficacia. L’uso continuato di Anchor dopo un aggiornamento costituisce accettazione delle condizioni modificate.",
+      "terms.s7.title": "7. Contatti",
+      "terms.s7.p1":
+        'Per domande riguardanti le presenti Condizioni d’uso, la licenza o i riconoscimenti, scrivi a <a class="inline-link" href="mailto:lin7946dev@outlook.com">lin7946dev@outlook.com</a>.',
+      "terms.related.privacy": "Informativa sulla privacy →",
+      "terms.related.support": "Supporto e FAQ →",
+
+      /* Support */
+      "support.meta.title": "Supporto e FAQ — Anchor · Bussola del cuore",
+      "support.meta.description":
+        "Assistenza e domande frequenti per Anchor · Bussola del cuore su iOS.",
+      "support.hero.eyebrow": "Supporto · 03",
+      "support.hero.title": "Supporto e FAQ",
+      "support.hero.lead":
+        "Risposte alle domande più frequenti su Anchor · Bussola del cuore e assistenza diretta via e-mail.",
+      "support.contact.aria": "Contatta il supporto",
+      "support.contact.title": "Assistenza diretta",
+      "support.contact.desc":
+        "Indica la versione di iOS, il modello del dispositivo e una breve descrizione di ciò che è accaduto per permetterci di aiutarti rapidamente.",
+      "support.faq.aria": "Domande frequenti",
+      "support.faq.eyebrow": "Domande frequenti",
+      "support.faq.q1.title": "Aggiungere widget sulla schermata Home e sulla schermata di blocco",
+      "support.faq.q1.body":
+        "Sulla schermata Home, tieni premuta un’area vuota, tocca <strong>Modifica &rarr; Aggiungi widget</strong> (o il pulsante <strong>+</strong>), cerca <strong>Anchor</strong> e scegli la dimensione preferita. Sulla schermata di blocco, tieni premuto lo schermo, tocca <strong>Personalizza</strong>, scegli l’area dei widget e aggiungi Anchor. Tieni premuto un widget aggiunto e tocca <strong>Modifica widget</strong> per fissare un’ancora specifica o seguire la destinazione attiva della bussola.",
+      "support.faq.q2.title": "Posizione e precisione della bussola",
+      "support.faq.q2.body":
+        "Anchor utilizza l’autorizzazione alla posizione <strong>Mentre usi l’app</strong> e il magnetometro integrato di iPhone per calcolare direzione e distanza sul dispositivo. Se l’ago appare disallineato o instabile, allontanati da supporti magnetici, accessori MagSafe o strutture in acciaio, verifica che <strong>Calibrazione bussola</strong> sia attiva in <strong>Impostazioni iOS &rarr; Privacy e sicurezza &rarr; Localizzazione &rarr; Servizi di sistema</strong> e inclina delicatamente il dispositivo disegnando un otto all’aperto.",
+      "support.faq.q3.title": "Sincronizzazione iCloud tra iPhone e iPad",
+      "support.faq.q3.body":
+        "Attiva <strong>Sincronizzazione iCloud</strong> nella scheda Impostazioni di Anchor avendo effettuato l’accesso allo stesso Apple Account con iCloud Drive attivo su ciascun dispositivo. Ancore, note personali e timbri di visita vengono sincronizzati automaticamente tramite il tuo database privato Apple iCloud. Se una modifica non compare subito, verifica che entrambi i dispositivi siano online e non in modalità Consumo dati ridotto.",
+      "support.faq.q4.title": "Importare luoghi dalle app di mappe",
+      "support.faq.q4.body":
+        "Apri Mappe di Apple, Google Maps o un’altra app compatibile, seleziona un luogo o un segnaposto, tocca il pulsante <strong>Condividi</strong> di iOS e scegli <strong>Anchor</strong> dal menu di condivisione per salvarlo direttamente come ancora. Puoi anche scansionare dall’interno di Anchor il codice QR della cartolina di distanza di un amico per aggiungere il luogo in un solo passaggio.",
+      "support.faq.q5.title": "Raggio d’arrivo e timbri di visita",
+      "support.faq.q5.body":
+        "Quando entri nel <strong>Raggio d’arrivo</strong> impostato per un’ancora salvata, Anchor riconosce il tuo arrivo e ti permette di celebrare il momento con un <strong>timbro di visita</strong> associato a quel luogo. Puoi regolare il raggio in qualsiasi momento nelle Impostazioni di Anchor per adattarlo a locali, quartieri o grandi punti di riferimento.",
+      "support.faq.q6.title": "Privacy e utilizzo offline",
+      "support.faq.q6.body":
+        "Anchor funziona offline per i luoghi salvati, la direzione della bussola, la distanza in linea d’aria e la ricerca nell’indice globale di città integrato — senza tracciamento, senza pubblicità e senza server dello sviluppatore. Le funzioni online facoltative, come ricerca e percorsi con Apple MapKit, meteo a destinazione con Apple WeatherKit e sincronizzazione privata su iCloud, comunicano direttamente con i servizi Apple solo quando le usi o le attivi.",
+      "support.related.privacy": "Informativa sulla privacy →",
+      "support.related.terms": "Condizioni d’uso →"
+    },
+
+    "pt-BR": {
+      /* Common */
+      "common.brandName": "Anchor",
+      "common.brandHomeAria": "Início do Anchor",
+      "common.navAria": "Navegação principal",
+      "common.langAria": "Idioma",
+      "common.nav.privacy": "Privacidade",
+      "common.nav.terms": "Termos",
+      "common.nav.support": "Suporte",
+      "common.relatedAria": "Páginas relacionadas",
+      "common.footer.overview": "Visão geral",
+      "common.footer.privacy": "Política de Privacidade",
+      "common.footer.terms": "Termos de Uso",
+      "common.footer.support": "Suporte",
+
+      /* Home */
+      "home.meta.title": "Anchor · Bússola do Coração — Jurídico e Suporte",
+      "home.meta.description":
+        "Política de Privacidade, Termos de Uso e central de suporte oficiais do Anchor · Bússola do Coração para iOS.",
+      "home.hero.eyebrow": "App para iOS · Jurídico e Suporte",
+      "home.hero.title": "Anchor · Bússola do Coração",
+      "home.hero.lead":
+        "Uma bússola tranquila para os lugares e as pessoas que importam para você — mostrando direção, distância em linha reta, carimbos de visita e momentos distantes com total privacidade no seu iPhone e iPad.",
+      "home.cards.aria": "Documentação",
+      "home.cards.privacy.title": "Política de Privacidade",
+      "home.cards.privacy.desc":
+        "Zero rastreamento, sem servidores do desenvolvedor, cálculo de localização no aparelho e sincronização privada opcional com o iCloud.",
+      "home.cards.privacy.cta": "Ler Política",
+      "home.cards.terms.title": "Termos de Uso",
+      "home.cards.terms.desc":
+        "Termos de licença da App Store, aviso de orientação e segurança, responsabilidade ao compartilhar e créditos.",
+      "home.cards.terms.cta": "Ler Termos",
+      "home.cards.support.title": "Suporte e Perguntas Frequentes",
+      "home.cards.support.desc":
+        "Guias para widgets na Tela de Início e na Tela Bloqueada, precisão da bússola, sincronização do iCloud, importação de lugares e contato.",
+      "home.cards.support.cta": "Ver Suporte",
+      "home.contact.aria": "Contato",
+      "home.contact.title": "Precisa de ajuda com o Anchor?",
+      "home.contact.desc":
+        "Dúvidas, sugestões ou solicitações sobre privacidade são sempre bem-vindas por e-mail.",
+
+      /* Privacy */
+      "privacy.meta.title": "Política de Privacidade — Anchor · Bússola do Coração",
+      "privacy.meta.description":
+        "Política de Privacidade do Anchor · Bússola do Coração. Zero rastreamento, sem servidores do desenvolvedor, cálculo no aparelho e sincronização privada opcional com o iCloud.",
+      "privacy.hero.eyebrow": "Jurídico · 01",
+      "privacy.hero.title": "Política de Privacidade",
+      "privacy.hero.lead":
+        "O Anchor foi projetado desde a base para manter seus lugares, memórias e localização estritamente com você.",
+      "privacy.hero.metaProduct":
+        "<strong>Produto:</strong> Anchor · Bússola do Coração (iOS)",
+      "privacy.hero.metaDate":
+        "<strong>Data de vigência:</strong> 12 de dezembro de 2026",
+      "privacy.summary.aria": "Resumo de Privacidade",
+      "privacy.summary.eyebrow": "Em resumo",
+      "privacy.summary.item1":
+        "<strong>Zero rastreamento</strong> — Nunca rastreamos você entre apps ou sites.",
+      "privacy.summary.item2":
+        "<strong>Sem anúncios nem SDKs de análise</strong> — Zero publicidade de terceiros ou telemetria comportamental.",
+      "privacy.summary.item3":
+        "<strong>Sem servidores do desenvolvedor</strong> — O desenvolvedor do Anchor não coleta, recebe nem armazena seus dados.",
+      "privacy.summary.item4":
+        "<strong>Sem necessidade de conta</strong> — Comece a usar o Anchor imediatamente, sem cadastro.",
+      "privacy.s1.title": "1. Visão geral e compromisso com a privacidade",
+      "privacy.s1.p1":
+        "Esta Política de Privacidade explica como o <strong>Anchor</strong> (“nós”), criado pelo desenvolvedor do Anchor, lida com informações quando você usa o app Anchor para iOS, seus widgets da Tela de Início e da Tela Bloqueada e sua Extensão de Compartilhamento.",
+      "privacy.s1.p2":
+        'Em total conformidade com nosso Manifesto de Privacidade da Apple (<span class="code-pill">PrivacyInfo.xcprivacy</span>), o Anchor não realiza nenhum rastreamento entre apps (<span class="code-pill">NSPrivacyTracking = false</span>) e não coleta nenhum tipo de dado para infraestruturas controladas pelo desenvolvedor (<span class="code-pill">NSPrivacyCollectedDataTypes = []</span>).',
+      "privacy.s2.title": "2. Dados de localização",
+      "privacy.s2.p1":
+        "Quando você concede permissão de localização, o Anchor lê a posição do seu aparelho exclusivamente de forma local por meio do Apple CoreLocation para calcular a distância em linha reta, a direção da bússola, a detecção de chegada e a exibição nos widgets.",
+      "privacy.s2.li1":
+        "Sua localização em tempo real <strong>nunca é enviada</strong> para servidores do desenvolvedor e jamais é vendida ou compartilhada com anunciantes.",
+      "privacy.s2.li2":
+        "Você pode revogar a permissão de localização a qualquer momento em <strong>Ajustes do iOS &rarr; Privacidade e Segurança &rarr; Serviços de Localização &rarr; Anchor</strong>.",
+      "privacy.s2.li3":
+        "Ao revogar a permissão, o acesso à localização é interrompido imediatamente e as leituras em tempo real são limpas dos widgets do Anchor.",
+      "privacy.s3.title": "3. Âncoras, recados e carimbos de visita",
+      "privacy.s3.p1":
+        "Suas âncoras salvas, nomes de lugares, coordenadas, recados pessoais e carimbos de visita ficam armazenados localmente no seu aparelho.",
+      "privacy.s3.p2":
+        "Se você optar por ativar a <strong>Sincronização do iCloud</strong>, seus dados serão sincronizados entre seus aparelhos Apple pessoais exclusivamente por meio do seu próprio <strong>Banco de Dados Privado do Apple iCloud (CloudKit Private Database)</strong>. O desenvolvedor do Anchor não tem acesso a esse banco privado e não pode visualizar, ler nem recuperar os dados armazenados nele.",
+      "privacy.s4.title": "4. Luz do dia e clima no destino (opcional)",
+      "privacy.s4.p1":
+        "O Anchor oferece um recurso opcional que exibe a luz natural e o clima atual dos seus destinos salvos. Quando ativado, o Anchor envia <strong>apenas as coordenadas geográficas da sua âncora de destino salva</strong> — nunca a sua própria localização atual — diretamente ao <strong>Apple WeatherKit</strong>, guardando a resposta em cache local no seu aparelho.",
+      "privacy.s4.p2":
+        "Você pode desativar “Luz do dia e clima” a qualquer momento nos Ajustes internos do Anchor.",
+      "privacy.s5.title": "5. Mapas, busca e rotas",
+      "privacy.s5.p1":
+        "Para ajudar você a encontrar lugares com rapidez e privacidade, o Anchor combina um índice global de cidades offline integrado (derivado do GeoNames sob licença CC BY 4.0) com o <strong>Apple MapKit</strong> para busca online de lugares, exibição de mapas e estimativas de rota.",
+      "privacy.s5.p2":
+        "Qualquer busca online, carregamento de mapa ou solicitação de rota enviada pelo Apple MapKit é processada diretamente pela Apple de acordo com a Política de Privacidade da Apple.",
+      "privacy.s6.title": "6. Cartões-postais de distância, câmera, fotos e extensão de compartilhamento",
+      "privacy.s6.li1":
+        "<strong>Cartões-postais de distância:</strong> As imagens dos postais são geradas localmente no seu aparelho somente quando você decide criar ou compartilhar um postal. Os códigos QR ficam desativados por padrão, e controles dedicados permitem ocultar sua direção de origem e seu recado pessoal antes de exportar.",
+      "privacy.s6.li2":
+        "<strong>Extensão de compartilhamento:</strong> Links ou lugares externos só são importados quando você seleciona ativamente o Anchor na folha de compartilhamento do iOS.",
+      "privacy.s6.li3":
+        "<strong>Câmera (opcional):</strong> Solicitada apenas se você escolher escanear um código QR em um postal compartilhado do Anchor. As imagens da câmera são processadas estritamente no aparelho e nunca são salvas nem transmitidas.",
+      "privacy.s6.li4":
+        "<strong>Fototeca – Apenas adicionar (opcional):</strong> Solicitada somente quando você escolhe salvar um postal gerado no app Fotos. O Anchor não lê sua fototeca existente.",
+      "privacy.s7.title": "7. Armazenamento compartilhado no aparelho (UserDefaults e App Group)",
+      "privacy.s7.p1":
+        'De acordo com nosso Manifesto de Privacidade da Apple (<span class="code-pill">NSPrivacyAccessedAPICategoryUserDefaults</span>, motivos <span class="code-pill">CA92.1</span> e <span class="code-pill">1C8F.1</span>), o Anchor utiliza UserDefaults locais e um contêiner Apple App Group exclusivamente para salvar suas preferências (como unidade de distância, aparência e raio de chegada) e instantâneos leves de exibição compartilhados entre o app principal Anchor, seus widgets da Tela de Início e da Tela Bloqueada e sua Extensão de Compartilhamento. Esse armazenamento nunca sai do seu aparelho.',
+      "privacy.s8.title": "8. Exclusão de dados e seu controle",
+      "privacy.s8.p1":
+        "Você mantém controle total sobre todos os dados criados no Anchor:",
+      "privacy.s8.li1":
+        "Exclua âncoras individuais, recados ou carimbos de visita a qualquer momento dentro do app.",
+      "privacy.s8.li2":
+        "Remova todos os dados locais desinstalando o Anchor do seu aparelho.",
+      "privacy.s8.li3":
+        "Desative a Sincronização do iCloud nos Ajustes do Anchor ou apague os dados do Anchor no iCloud em <strong>Ajustes do iOS &rarr; Conta Apple &rarr; iCloud</strong>.",
+      "privacy.s9.title": "9. Privacidade de crianças",
+      "privacy.s9.p1":
+        "O Anchor não coleta informações pessoais de nenhum usuário e, portanto, não coleta intencionalmente dados pessoais de crianças menores de 13 anos (ou da idade mínima aplicável para consentimento digital em sua jurisdição).",
+      "privacy.s10.title": "10. Alterações nesta Política",
+      "privacy.s10.p1":
+        "Podemos atualizar esta Política de Privacidade periodicamente para refletir atualizações do app ou exigências legais. Quaisquer alterações serão publicadas nesta página com a Data de vigência atualizada.",
+      "privacy.s11.title": "11. Contato",
+      "privacy.s11.p1":
+        'Se você tiver alguma dúvida sobre esta Política de Privacidade ou sobre como o Anchor trata suas informações, entre em contato pelo e-mail <a class="inline-link" href="mailto:lin7946dev@outlook.com">lin7946dev@outlook.com</a>.',
+      "privacy.related.terms": "Termos de Uso →",
+      "privacy.related.support": "Suporte e Perguntas Frequentes →",
+
+      /* Terms */
+      "terms.meta.title": "Termos de Uso — Anchor · Bússola do Coração",
+      "terms.meta.description":
+        "Termos de Uso, aviso de segurança espacial e créditos de terceiros do Anchor · Bússola do Coração.",
+      "terms.hero.eyebrow": "Jurídico · 02",
+      "terms.hero.title": "Termos de Uso",
+      "terms.hero.lead":
+        "Leia atentamente estes termos e o aviso de segurança espacial antes de usar o Anchor · Bússola do Coração.",
+      "terms.hero.metaProduct":
+        "<strong>Produto:</strong> Anchor · Bússola do Coração (iOS)",
+      "terms.hero.metaDate":
+        "<strong>Data de vigência:</strong> 12 de dezembro de 2026",
+      "terms.disclaimer.aria": "Aviso importante sobre orientação espacial e segurança",
+      "terms.disclaimer.label": "Aviso importante · Orientação e segurança",
+      "terms.disclaimer.title":
+        "Apenas para lembrança pessoal e referência — Não use para navegação crítica de segurança",
+      "terms.disclaimer.p1":
+        "As direções da bússola, distâncias em linha reta ou estimadas, alertas de chegada, carimbos de visita e informações de clima no destino no Anchor são fornecidos estritamente como lembrança pessoal, conexão afetiva e referência casual.",
+      "terms.disclaimer.p2":
+        "<strong>Não utilize o Anchor para navegação de segurança automotiva, ciclística ou de pedestres, aviação, navegação marítima ou náutica, sobrevivência em áreas remotas, topografia ou resgate de emergência.</strong> Interferências magnéticas, estruturas metálicas, capas ou acessórios magnéticos, atenuação de sinal em ambientes internos, estado de calibragem dos sensores e variações de GPS podem afetar significativamente a precisão da direção e da distância. Mantenha sempre atenção ao ambiente ao seu redor e respeite a sinalização oficial e as leis locais.",
+      "terms.s1.title": "1. Licença e EULA Padrão da Apple",
+      "terms.s1.p1":
+        'O <strong>Anchor · Bússola do Coração</strong> é um aplicativo pago para iOS licenciado — e não vendido — a você pelo desenvolvedor do Anchor por meio da Apple App Store. Ao baixar ou usar o Anchor, você concorda com estes Termos de Uso além do <a class="inline-link" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener noreferrer">Contrato de Licença de Usuário Final de Aplicativo Licenciado (EULA Padrão)</a> da Apple.',
+      "terms.s1.p2":
+        "Compras, cobranças, elegibilidade ao Compartilhamento Familiar e solicitações de reembolso são processadas exclusivamente pela Apple nos termos dos Serviços de Mídia da Apple. Em caso de conflito entre estes Termos e o EULA Padrão da Apple quanto ao licenciamento na App Store ou ao papel da Apple como distribuidora, prevalecerá o EULA Padrão da Apple.",
+      "terms.s2.title": "2. Conteúdo do usuário e responsabilidade ao compartilhar",
+      "terms.s2.p1":
+        "Você mantém total titularidade sobre todas as âncoras, coordenadas, recados pessoais, carimbos de visita e cartões-postais de distância criados no Anchor.",
+      "terms.s2.p2":
+        "Ao exportar ou compartilhar um cartão-postal de distância ou link de lugar, você é o único responsável por revisar as informações incluídas (como coordenadas, direção de origem, recados pessoais ou códigos QR opcionais) e por respeitar a privacidade, o consentimento e a segurança de si mesmo e de terceiros.",
+      "terms.s3.title": "3. Serviços de terceiros e créditos de código aberto",
+      "terms.s3.p1":
+        "O Anchor integra determinados serviços do sistema da Apple e recursos de licença aberta. A disponibilidade e a precisão dos serviços online da Apple dependem da conexão do seu aparelho e do status dos serviços da Apple.",
+      "terms.s3.attr1.title": "Apple MapKit",
+      "terms.s3.attr1.desc":
+        "Mapas, busca online de lugares e estimativas de rota fornecidos pela Apple Inc.",
+      "terms.s3.attr2.title": "Apple WeatherKit",
+      "terms.s3.attr2.desc":
+        "Dados meteorológicos opcionais do destino fornecidos pela Apple Inc.",
+      "terms.s3.attr3.title": "Apple iCloud (CloudKit)",
+      "terms.s3.attr3.desc":
+        "Sincronização opcional entre aparelhos armazenada no seu Banco de Dados Privado pessoal do Apple iCloud.",
+      "terms.s3.attr4.title": "GeoNames (CC BY 4.0)",
+      "terms.s3.attr4.desc":
+        "Índice global de cidades offline integrado, derivado de dados geográficos do GeoNames sob a licença Creative Commons Atribuição 4.0 Internacional.",
+      "terms.s3.attr5.title": "Fonte Outfit (SIL OFL 1.1)",
+      "terms.s3.attr5.desc":
+        "A tipografia do Anchor inclui a família tipográfica Outfit, licenciada sob a SIL Open Font License, versão 1.1.",
+      "terms.s4.title": "4. Isenção de garantias",
+      "terms.s4.p1":
+        "Na extensão máxima permitida pela legislação aplicável, o Anchor é fornecido <strong>“NO ESTADO EM QUE SE ENCONTRA”</strong> e <strong>“CONFORME DISPONÍVEL”</strong>, sem garantias de qualquer espécie, expressas, implícitas ou legais, incluindo garantias implícitas de comercialização, adequação a uma finalidade específica, precisão ou não violação. Não garantimos que as leituras da bússola, distâncias, dados de clima ou a sincronização do iCloud funcionem sem interrupções ou livres de erros.",
+      "terms.s5.title": "5. Limitação de responsabilidade",
+      "terms.s5.p1":
+        "Na extensão máxima permitida pela lei aplicável, o desenvolvedor do Anchor não será responsável por quaisquer danos indiretos, incidentais, especiais, consequenciais ou punitivos, nem por danos pessoais, danos materiais ou perda de dados decorrentes do uso ou da impossibilidade de uso do Anchor, incluindo qualquer confiança depositada em direções, estimativas de distância, avisos de chegada ou informações de clima remoto.",
+      "terms.s6.title": "6. Alterações nestes Termos",
+      "terms.s6.p1":
+        "Podemos atualizar estes Termos de Uso periodicamente. Os termos revisados entram em vigor ao serem publicados nesta página com uma nova Data de vigência. O uso contínuo do Anchor após uma atualização constitui aceitação dos Termos revisados.",
+      "terms.s7.title": "7. Contato",
+      "terms.s7.p1":
+        'Em caso de dúvidas sobre estes Termos de Uso, licenciamento ou créditos, entre em contato pelo e-mail <a class="inline-link" href="mailto:lin7946dev@outlook.com">lin7946dev@outlook.com</a>.',
+      "terms.related.privacy": "Política de Privacidade →",
+      "terms.related.support": "Suporte e Perguntas Frequentes →",
+
+      /* Support */
+      "support.meta.title": "Suporte e Perguntas Frequentes — Anchor · Bússola do Coração",
+      "support.meta.description":
+        "Suporte e perguntas frequentes sobre o Anchor · Bússola do Coração para iOS.",
+      "support.hero.eyebrow": "Suporte · 03",
+      "support.hero.title": "Suporte e Perguntas Frequentes",
+      "support.hero.lead":
+        "Respostas para as dúvidas mais comuns sobre o Anchor · Bússola do Coração e suporte direto por e-mail.",
+      "support.contact.aria": "Falar com o suporte",
+      "support.contact.title": "Suporte direto",
+      "support.contact.desc":
+        "Informe sua versão do iOS, o modelo do aparelho e uma breve descrição do que aconteceu para ajudarmos mais rápido.",
+      "support.faq.aria": "Perguntas frequentes",
+      "support.faq.eyebrow": "Perguntas frequentes",
+      "support.faq.q1.title": "Adicionar widgets na Tela de Início e na Tela Bloqueada",
+      "support.faq.q1.body":
+        "Na Tela de Início, toque e segure uma área vazia, toque em <strong>Editar &rarr; Adicionar Widget</strong> (ou no botão <strong>+</strong>), busque por <strong>Anchor</strong> e escolha o tamanho desejado. Na Tela Bloqueada, toque e segure a tela, toque em <strong>Personalizar</strong>, selecione a área de widgets e adicione o Anchor. Toque e segure qualquer widget adicionado e escolha <strong>Editar Widget</strong> para fixar uma âncora específica ou acompanhar o alvo ativo da bússola.",
+      "support.faq.q2.title": "Localização e precisão da bússola",
+      "support.faq.q2.body":
+        "O Anchor utiliza a permissão de localização <strong>Durante o Uso do App</strong> e o magnetômetro integrado do iPhone para calcular direção e distância no próprio aparelho. Se a agulha parecer deslocada ou instável, afaste-se de suportes magnéticos, acessórios MagSafe ou estruturas metálicas, verifique se <strong>Calibragem da Bússola</strong> está ativada em <strong>Ajustes do iOS &rarr; Privacidade e Segurança &rarr; Serviços de Localização &rarr; Serviços do Sistema</strong> e incline suavemente o aparelho fazendo um movimento em forma de oito ao ar livre.",
+      "support.faq.q3.title": "Sincronização do iCloud entre iPhone e iPad",
+      "support.faq.q3.body":
+        "Ative a <strong>Sincronização do iCloud</strong> na aba Ajustes do Anchor mantendo a sessão iniciada na mesma Conta Apple com o iCloud Drive ativado em cada aparelho. Suas âncoras, recados pessoais e carimbos de visita são sincronizados automaticamente pelo seu Banco de Dados Privado do Apple iCloud. Se uma alteração não aparecer na hora, verifique se ambos os aparelhos estão conectados à internet e fora do Modo de Economia de Dados.",
+      "support.faq.q4.title": "Importar lugares de apps de mapas",
+      "support.faq.q4.body":
+        "Abra o Mapas da Apple, Google Maps ou outro app de mapas compatível, selecione um lugar ou alfinete, toque no botão <strong>Compartilhar</strong> do iOS e escolha <strong>Anchor</strong> na folha de compartilhamento para salvá-lo diretamente como âncora. Você também pode escanear, dentro do Anchor, o código QR do cartão-postal de distância de um amigo para adicionar o lugar em um só passo.",
+      "support.faq.q5.title": "Raio de chegada e carimbos de visita",
+      "support.faq.q5.body":
+        "Quando você entra no <strong>Raio de chegada</strong> configurado para uma âncora salva, o Anchor reconhece sua chegada e permite registrar o momento com um <strong>carimbo de visita</strong> associado àquele lugar. Você pode ajustar o raio predefinido a qualquer momento nos Ajustes do Anchor para cafés, quarteirões ou grandes marcos.",
+      "support.faq.q6.title": "Privacidade e uso offline",
+      "support.faq.q6.body":
+        "O Anchor funciona offline para lugares salvos, direção da bússola, distância em linha reta e buscas no índice global de cidades integrado — com zero rastreamento, sem anúncios e sem servidores do desenvolvedor. Recursos online opcionais, como busca e prévia de rotas pelo Apple MapKit, clima no destino pelo Apple WeatherKit e Sincronização privada do iCloud, comunicam-se diretamente com os serviços da Apple apenas quando você os utiliza ou ativa.",
+      "support.related.privacy": "Política de Privacidade →",
+      "support.related.terms": "Termos de Uso →"
     }
   };
 

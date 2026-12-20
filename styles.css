@@ -727,7 +727,7 @@ a:focus-visible {
   }
 }
 
-@media (max-width: 580px) {
+@media (max-width: 640px) {
   .header-inner {
     flex-wrap: wrap;
     padding: 10px 16px;
